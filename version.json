@@ -1,9 +1,10 @@
 {
- "code": 7,
- "name": "1.6",
- "apk": "Legche-1.6.apk",
- "sha": "6396f3eafd5646c4d53565e599ae79a0b3d9afdae7c8af5ec758c30986bd8cb2",
+ "code": 8,
+ "name": "1.7",
+ "apk": "Legche-1.7.apk",
+ "sha": "e45829e2c8173fb44f09cd2a2cbdccdfdaa0c1cb52ab458ed8b2e973728741c4",
  "news": [
-  "Шаги с браслета приходят через iPhone"
+  "Все записи сами сохраняются в вашу Google Таблицу",
+  "На новом телефоне их можно вернуть одной кнопкой"
  ]
 }
