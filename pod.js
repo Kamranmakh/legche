@@ -17,7 +17,7 @@ function podScore(c,m){
   if(podAny(t,'фарш'))s-=3;if(podAny(t,'макарон|спагет|паст[аыу](?! томат)'))s-=3;if(podAny(t,'огур'))s-=1;if(podAny(t,'гриб|шампин'))s-=1;if(podAny(t,'сливк'))s-=1;
   if(/ПП|диет|легк|лёгк/i.test(c.n))s+=1;if(c.k)s+=c.k<140?2:c.k<180?1:0;if(c.ing&&c.ing.length>11)s-=(c.ing.length-11)*.7;return s}
 const podOk=(c,m)=>{const t=c.n+', '+(c.ing||[]).join(', ');
-  if(!c.n||c.n.length>90||NODISH.test(c.n)||podBad(t)||(S.podNo||[]).includes(c.u))return false;
+  if(!c.n||c.n.length>90||NODISH.test(c.n)||podBad(t)||(S.podNo||[]).includes(c.u)||c.br&&!(S.eat||[]).includes('Куриная грудка'))return false;
   if(c.k&&(c.k<35||c.k>(m===0?240:215)))return false;
   if(c.ing&&c.ing.length){if(m===0&&!podAny(t,'яйц|яичн'))return false;if(m&&!podAny(t,'кур|бедр|бёдр|крыл|говя|фасол|чечев|сельд|сосис|колбас|яйц'))return false}
   return true};
@@ -29,13 +29,16 @@ function podList(s,html){
   const d=new DOMParser().parseFromString(html,'text/html'),L=[],q=(e,x)=>{const y=e.querySelector(x);return y?podT(y.textContent):''};
   if(s==='menu')d.querySelectorAll('.cn-item[data-cid]').forEach(e=>{const a=e.querySelector('a.h5'),i=e.querySelector('.photo img');if(a&&i)L.push({n:podClean(a.textContent),u:podU(s,a.getAttribute('href')),i:podU(s,i.getAttribute('src')),k:podN(q(e,'[title^="Калорийность"]')),t:q(e,'[title^="Время"]'),ing:q(e,'.add_keywords').split(',').map(podT).filter(Boolean)})});
   if(s==='povar')d.querySelectorAll('.recipe').forEach(e=>{const a=e.querySelector('.listRecipieTitle'),i=e.querySelector('.thumb img');if(a&&i)L.push({n:podClean(a.textContent),u:podU(s,a.getAttribute('href')),i:podU(s,i.getAttribute('src')),t:q(e,'.cook-time .value')})});
-  if(s==='food')d.querySelectorAll('a[data-testid="card-material-link"]').forEach(e=>{const i=e.querySelector('img[alt]'),h=e.getAttribute('href')||'';if(/\/recipes\/\d/.test(h)&&i&&i.alt)L.push({n:podClean(i.alt),u:podU(s,h),t:q(e,'[aria-label="Время приготовления"]')})});
+  if(s==='povar'&&!L.length)d.querySelectorAll('a[href^="/recipes/"]').forEach(e=>{const i=e.querySelector('img[alt]'),h=e.getAttribute('href');if(i&&i.alt&&/\.html$/.test(h)&&!L.some(x=>x.u.endsWith(h)))L.push({n:podClean(i.alt),u:podU(s,h),i:podU(s,i.getAttribute('src'))})});/* телефонная версия */
+  if(s==='food')d.querySelectorAll('a[data-testid="card-material-link"]').forEach(e=>{const i=e.querySelector('img[alt]'),h=e.getAttribute('href')||'';if(/\/recipes\/\d/.test(h)&&i&&i.alt){const t=e.textContent,g=t.indexOf('Ингредиенты: ');L.push({n:podClean(i.alt),u:podU(s,h),t:q(e,'[aria-label="Время приготовления"]'),ing:g<0?[]:t.slice(g+13).replace(/ОК.*$/s,'').split(',').map(podT).filter(Boolean)})}});
   return L.filter(x=>x.u).map(x=>(x.s=s,x))}
 function podFull(c,html){
   const d=new DOMParser().parseFromString(html,'text/html'),v=x=>{const e=d.querySelector(`[itemprop="${x}"]`);return e?e.getAttribute('content')||e.textContent:''},r=Object.assign({},c);let j=null;
   d.querySelectorAll('script[type="application/ld+json"]').forEach(x=>{try{const o=JSON.parse(x.textContent);if(o['@type']==='Recipe'&&o.recipeIngredient)j=o}catch(e){}});
-  const nu=j&&j.nutrition||{},g=(a)=>podN(nu[a]||v(a)),og=d.querySelector('meta[property="og:image"]');
-  r.k=g('calories')||c.k||0;r.p=g('proteinContent');r.f=g('fatContent');r.c=g('carbohydrateContent');
+  const nu=j&&j.nutrition||{},g=(a,b)=>podN(nu[a]||v(a)||b&&d.querySelector(b)&&d.querySelector(b).textContent),og=d.querySelector('meta[property="og:image"]');
+  r.k=g('calories')||c.k||0;r.p=g('proteinContent','#nutr_p');r.f=g('fatContent','#nutr_f');r.c=g('carbohydrateContent','#nutr_c');
+  if(!r.t){const t=/^PT(?:(\d+)H)?(?:(\d+)M)?/.exec(v('totalTime')||j&&j.totalTime||'');if(t){const n=(+t[1]||0)*60+(+t[2]||0);if(n)r.t=(n>=60?Math.floor(n/60)+' ч ':'')+(n%60?n%60+' мин':'')}}
+  r.br=/грудк/i.test(j?JSON.stringify(j.recipeInstructions||''):[...d.querySelectorAll('[itemprop="recipeInstructions"]')].map(e=>e.textContent).join(' '));/* состав иногда пишет просто "курица" */
   const L=j?j.recipeIngredient:[...d.querySelectorAll('[itemprop="recipeIngredient"]')].map(e=>e.getAttribute('content')||e.textContent);
   r.full=L.map(podT).filter(Boolean).slice(0,30);if(r.full.length)r.ing=r.full.map(podIng);
   const im=og&&podU(c.s,og.getAttribute('content'))||j&&[].concat(j.image||[])[0];if(im&&/^https:/.test(im))r.i=im;return r}
@@ -72,7 +75,7 @@ async function podSwap(m,no){
   if(st.t==='pod'&&st.m===m){st.w=0;podSheet(m)}podShow()}
 
 /* ---------- вид ---------- */
-const podImg=(x,c)=>`<span class="ph ${c||''}">${ic('food')}${x?`<img src="${esc(x.i)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</span>`;
+const podImg=(x,c)=>`<span class="ph ${c||''}">${ic('day')}${x?`<img src="${esc(x.i)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</span>`;
 const podIn=()=>{const L=S.pod&&S.pod.d===today()?S.pod.L:[];
   if(!L.length&&!podBusy)return`<p class="mut" style="margin-top:8px">${N&&N.web?'Сайты с рецептами не ответили. Нужен интернет.':'Подборка появится в телефоне.'}</p><button class="btn alt" style="margin-top:12px;background:var(--bg)" data-a="podgo">Повторить</button>`;
   return`<div class="pods">${[0,1,2].map(m=>{const x=L.find(y=>y.m===m);if(!x&&!podBusy)return'';return x?`<button data-a="pod" data-i="${m}">${podImg(x)}<span class="mut">${MEALS[m]}</span><b>${esc(x.n)}</b><span class="mut num">${fmt(x.k)} ккал в 100 г</span></button>`:`<div>${podImg(null,'ld')}<span class="mut">${MEALS[m]}</span><b>Ищу...</b></div>`}).join('')}</div>${L.length<3&&!podBusy?'<button class="btn txt" data-a="podgo">Найти остальные</button>':''}`};
