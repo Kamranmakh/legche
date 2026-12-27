@@ -1,9 +1,10 @@
 {
- "code": 58,
- "name": "6.8",
- "apk": "My-Launcher-6.8.apk",
- "sha": "a0d69106f94d92573e511968366d9d77cadb61fa46daae6bb2517ea8813b77df",
+ "code": 59,
+ "name": "6.9",
+ "apk": "My-Launcher-6.9.apk",
+ "sha": "1f21eee97a2ff1da2ba557e1b69917a51cb0ae73bdfe427fed33a34e6548c2de",
  "news": [
-  "Уведомление, когда выходит новая версия"
+  "Google вместо Gemini: ответы в панели прямо на главном экране",
+  "Подсказки, история и поиск голосом"
  ]
 }
