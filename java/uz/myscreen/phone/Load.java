@@ -5,7 +5,7 @@ import com.carlink.app.ui.*;import com.carlink.app.ui.home.*;import com.carlink.
 public class Load extends FrameLayout{
  static final int AC=0xffb8c4f8,SOFT=0xff26345c,TEXT=0xfff2f2f2,DIM=0xff9a9a9a;
  static final Handler h=new Handler(Looper.getMainLooper());
- static Load home,car;static HomeUi ui;static HomeActions act;
+ static Load home,car;static HomeUi ui;static HomeActions act;static boolean picked;
  /** FlowHome is about to draw: remember what it draws from. */
  public static void data(Object u,Object a){try{ui=(HomeUi)u;act=(HomeActions)a;}catch(Throwable t){ui=null;}}
  /** ...and this is the state it has worked out. */
@@ -13,7 +13,7 @@ public class Load extends FrameLayout{
  /** Anything wrong with this screen: take it away, the program's own one is underneath. */
  static void drop(){try{if(home!=null)home.gone();}catch(Throwable t){}try{if(car!=null)car.gone();}catch(Throwable t){}}
  static abstract class Tap implements OnClickListener{public final void onClick(View v){try{go();}catch(Throwable t){drop();}}abstract void go();}
- public static void over(Activity a){try{home=new Load(a,false);a.addContentView(home,new ViewGroup.LayoutParams(-1,-1));}catch(Throwable t){home=null;}}
+ public static void over(Activity a){picked=false;try{home=new Load(a,false);a.addContentView(home,new ViewGroup.LayoutParams(-1,-1));}catch(Throwable t){home=null;}}
  public static View wrap(View v){try{FrameLayout f=new FrameLayout(v.getContext());f.addView(v,-1,-1);car=new Load(v.getContext(),true);f.addView(car,-1,-1);return f;}catch(Throwable t){return v;}}
  /** Failures that one button solves; the rest keep the full page, it has its own steps. */
  static final String SIMPLE=" WIFI_DIRECT_TAKEN BLUETOOTH_OFF WIFI_OFF LOCATION_OFF BLUETOOTH ENGINE LINK_TOO_WEAK PHONE_DID_NOT_ANSWER PHONE_DID_NOT_JOIN PHONE_NEVER_REACHED_CAR PHONE_REFUSED_WIFI CAR_WIFI_SETUP_FAILED USB ";
@@ -43,6 +43,11 @@ public class Load extends FrameLayout{
  final Runnable late=new Runnable(){public void run(){if(now.equals("CONNECTING"))hint.setText("Разблокируй телефон и держи рядом");}};
  void put(TextView t,String w,OnClickListener c){t.setVisibility(w==null?GONE:VISIBLE);t.setText(w==null?"":w);t.setOnClickListener(c);}
  void show(String m,HomeUi x,HomeActions y){u=x;a=y;boolean first=!m.equals(now);if(first&&m.equals("CONNECTING"))away=false;now=m;
+  if(!waiting){PairedPhone ip=null,an=null;java.util.List<PairedPhone> all=x.home.phones;
+   if(all!=null)for(PairedPhone q:all){if(q==null||q.kind==null)continue;if(q.kind==PhoneKind.IPHONE&&ip==null)ip=q;else if(q.kind==PhoneKind.ANDROID&&an==null)an=q;}
+   PairedPhone df=x.home.defaultPhone;if(df!=null&&df.kind==PhoneKind.IPHONE&&ip==null)ip=df;if(df!=null&&df.kind==PhoneKind.ANDROID&&an==null)an=df;
+   if(!picked&&ip!=null&&an!=null){final PairedPhone pi=ip,pa=an;now="CHOICE";title.setText("Какой телефон?");hint.setText("");gear.setVisibility(VISIBLE);
+    put(one,"CarPlay",new Tap(){void go(){picked=true;a.connect(pi);}});put(two,"Android Auto",new Tap(){void go(){picked=true;a.connect(pa);}});setVisibility(VISIBLE);spin();return;}}
   final boolean dr=android(x);String tel=dr?"Android":"iPhone",app=dr?"Android Auto":"CarPlay";boolean mine=m.equals("CONNECTING")&&x.home.link.notice==null||m.equals("READY_PHONE")&&x.home.defaultPhone!=null&&!waiting||m.equals("NOT_ANSWERING")||m.equals("CONNECTED")||m.equals("FAILED")&&x.home.link.problem!=null&&SIMPLE.contains(" "+x.home.link.problem.name()+" ");
   if(!mine||away&&!waiting){gone();return;}
   OnClickListener stop=new Tap(){void go(){a.disconnect();}};gear.setVisibility(waiting?GONE:VISIBLE);if(first){h.removeCallbacks(late);hint.setText("");}
