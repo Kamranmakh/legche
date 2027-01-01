@@ -7,11 +7,16 @@ public class Load extends FrameLayout{
  static final Handler h=new Handler(Looper.getMainLooper());
  static Load home,car;static HomeUi ui;static HomeActions act;
  /** FlowHome is about to draw: remember what it draws from. */
- public static void data(Object u,Object a){ui=(HomeUi)u;act=(HomeActions)a;}
+ public static void data(Object u,Object a){try{ui=(HomeUi)u;act=(HomeActions)a;}catch(Throwable t){ui=null;}}
  /** ...and this is the state it has worked out. */
- public static void mode(final Enum<?> m){final HomeUi u=ui;final HomeActions a=act;if(u==null||a==null)return;final boolean c=a.getClass().getName().contains("Waiting");h.post(new Runnable(){public void run(){try{times(u,m.name());Load l=c?car:home;if(l!=null)l.show(m.name(),u,a);}catch(Throwable t){Load l=c?car:home;if(l!=null)l.gone();}}});}
+ public static void mode(final Enum<?> m){try{final HomeUi u=ui;final HomeActions a=act;if(u==null||a==null)return;final boolean c=((Object)a).getClass().getName().contains("Waiting");h.post(new Runnable(){public void run(){try{times(u,m.name());Load l=c?car:home;if(l!=null)l.show(m.name(),u,a);}catch(Throwable t){drop();}}});}catch(Throwable t){drop();}}
+ /** Anything wrong with this screen: take it away, the program's own one is underneath. */
+ static void drop(){try{if(home!=null)home.gone();}catch(Throwable t){}try{if(car!=null)car.gone();}catch(Throwable t){}}
+ static abstract class Tap implements OnClickListener{public final void onClick(View v){try{go();}catch(Throwable t){drop();}}abstract void go();}
  public static void over(Activity a){try{home=new Load(a,false);a.addContentView(home,new ViewGroup.LayoutParams(-1,-1));}catch(Throwable t){home=null;}}
  public static View wrap(View v){try{FrameLayout f=new FrameLayout(v.getContext());f.addView(v,-1,-1);car=new Load(v.getContext(),true);f.addView(car,-1,-1);return f;}catch(Throwable t){return v;}}
+ /** Failures that one button solves; the rest keep the full page, it has its own steps. */
+ static final String SIMPLE=" WIFI_DIRECT_TAKEN BLUETOOTH_OFF WIFI_OFF LOCATION_OFF BLUETOOTH ENGINE LINK_TOO_WEAK PHONE_DID_NOT_ANSWER PHONE_DID_NOT_JOIN PHONE_NEVER_REACHED_CAR PHONE_REFUSED_WIFI CAR_WIFI_SETUP_FAILED USB ";
  final boolean waiting;final float s;final View ring;final Phone pic;final TextView title,hint,one,two;final View gear;ObjectAnimator turn;String now="";long awayAt=-100000;boolean away;HomeActions a;HomeUi u;
  Typeface font(String n){try{return (Typeface)android.content.res.Resources.class.getMethod("getFont",int.class).invoke(getResources(),getResources().getIdentifier(n,"font",getContext().getPackageName()));}catch(Throwable t){return Typeface.DEFAULT;}}
  int d(float v){return Math.round(v*s);}
@@ -23,7 +28,7 @@ public class Load extends FrameLayout{
   title=label(42,TEXT,"carlink_inter_display_semibold");k.addView(title,lp(d(38),-2));hint=label(24,DIM,"carlink_inter_regular");k.addView(hint,lp(d(16),-2));
   LinearLayout r=new LinearLayout(c);r.setGravity(Gravity.CENTER);one=button(AC,0xff1b2850);two=button(0xff1a1a1a,TEXT);r.addView(one,new LinearLayout.LayoutParams(-2,d(72)));LinearLayout.LayoutParams z=new LinearLayout.LayoutParams(-2,d(72));z.leftMargin=d(18);r.addView(two,z);k.addView(r,lp(d(42),-2));
   addView(k,new LayoutParams(-2,-2,Gravity.CENTER));gear=new Gear(c);LayoutParams g=new LayoutParams(d(84),d(84),Gravity.RIGHT|Gravity.TOP);g.topMargin=d(68);g.rightMargin=d(20);addView(gear,g);
-  gear.setOnClickListener(new OnClickListener(){public void onClick(View v){if(a==null)return;leave();a.navigate(Route.SETTINGS);}});
+  gear.setOnClickListener(new Tap(){void go(){if(a==null)return;leave();a.navigate(Route.SETTINGS);}});
   title.setText("");hint.setText("");one.setVisibility(GONE);two.setVisibility(INVISIBLE);gear.setVisibility(w?GONE:VISIBLE);if(!w)h.postDelayed(new Runnable(){public void run(){if(now.length()==0)gone();}},2500);}
  static LinearLayout.LayoutParams lp(int top,int hh){LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-2,hh);p.topMargin=top;return p;}
  void leave(){if(waiting)return;away=true;awayAt=SystemClock.uptimeMillis();gone();}
@@ -31,18 +36,22 @@ public class Load extends FrameLayout{
  protected void onAttachedToWindow(){super.onAttachedToWindow();spin();}
  protected void onDetachedFromWindow(){super.onDetachedFromWindow();if(turn!=null)turn.cancel();turn=null;h.removeCallbacks(late);if(home==this)home=null;if(car==this)car=null;}
  public void onWindowFocusChanged(boolean f){super.onWindowFocusChanged(f);if(f&&!waiting&&away&&SystemClock.uptimeMillis()-awayAt>1500&&now.equals("CONNECTING")){away=false;setVisibility(VISIBLE);}spin();}
- void spin(){boolean on=isShown()&&isAttachedToWindow()&&!now.equals("READY_PHONE")&&!now.equals("NOT_ANSWERING");if(on&&turn==null){turn=ObjectAnimator.ofFloat(ring,"rotation",ring.getRotation(),ring.getRotation()+360);turn.setDuration(9000);turn.setInterpolator(new android.view.animation.LinearInterpolator());turn.setRepeatCount(-1);turn.start();}else if(!on&&turn!=null){turn.cancel();turn=null;}}
+ void spin(){boolean on=isShown()&&isAttachedToWindow()&&!now.equals("READY_PHONE")&&!now.equals("NOT_ANSWERING")&&!now.equals("FAILED");try{if(on&&turn==null){turn=ObjectAnimator.ofFloat(ring,"rotation",ring.getRotation(),ring.getRotation()+360);turn.setDuration(9000);turn.setInterpolator(new android.view.animation.LinearInterpolator());turn.setRepeatCount(-1);turn.start();}else if(!on&&turn!=null){turn.cancel();turn=null;}}catch(Throwable t){turn=null;}}
  static boolean android(HomeUi u){LinkState l=u.home.link;if(l.engine!=null)return l.engine==Engine.ANDROID_AUTO;return u.home.defaultPhone!=null&&u.home.defaultPhone.kind==PhoneKind.ANDROID;}
  final Runnable late=new Runnable(){public void run(){if(now.equals("CONNECTING"))hint.setText("Разблокируй телефон и держи рядом");}};
  void put(TextView t,String w,OnClickListener c){t.setVisibility(w==null?GONE:VISIBLE);t.setText(w==null?"":w);t.setOnClickListener(c);}
  void show(String m,HomeUi x,HomeActions y){u=x;a=y;boolean first=!m.equals(now);if(first&&m.equals("CONNECTING"))away=false;now=m;
-  final boolean dr=android(x);String tel=dr?"Android":"iPhone",app=dr?"Android Auto":"CarPlay";boolean mine=m.equals("CONNECTING")&&x.home.link.notice==null||m.equals("READY_PHONE")&&x.home.defaultPhone!=null&&!waiting||m.equals("NOT_ANSWERING")||m.equals("CONNECTED");
+  final boolean dr=android(x);String tel=dr?"Android":"iPhone",app=dr?"Android Auto":"CarPlay";boolean mine=m.equals("CONNECTING")&&x.home.link.notice==null||m.equals("READY_PHONE")&&x.home.defaultPhone!=null&&!waiting||m.equals("NOT_ANSWERING")||m.equals("CONNECTED")||m.equals("FAILED")&&x.home.link.problem!=null&&SIMPLE.contains(" "+x.home.link.problem.name()+" ");
   if(!mine||away&&!waiting){gone();return;}
-  OnClickListener stop=new OnClickListener(){public void onClick(View v){a.disconnect();}};gear.setVisibility(waiting?GONE:VISIBLE);if(first){h.removeCallbacks(late);hint.setText("");}
+  OnClickListener stop=new Tap(){void go(){a.disconnect();}};gear.setVisibility(waiting?GONE:VISIBLE);if(first){h.removeCallbacks(late);hint.setText("");}
   if(m.equals("CONNECTING")){title.setText("Подключаю "+tel);if(first)h.postDelayed(late,14000);put(one,null,null);put(two,"Отмена",stop);}
-  else if(m.equals("CONNECTED")){if(waiting){title.setText("Открываю "+app);put(one,null,null);put(two,"Отмена",stop);}else{title.setText(app+" работает");put(one,"Вернуться",new OnClickListener(){public void onClick(View v){a.returnToProjection();}});put(two,"Отключить",stop);}}
-  else if(m.equals("NOT_ANSWERING")){title.setText(tel+" не отвечает");hint.setText("Разблокируй его и проверь Bluetooth");put(one,"Ещё раз",new OnClickListener(){public void onClick(View v){a.retry();}});put(two,"Отмена",stop);}
-  else{String n=x.home.defaultPhone.name;title.setText(n==null||n.length()==0?tel:n);put(one,"Подключить",new OnClickListener(){public void onClick(View v){PairedPhone p=u.home.defaultPhone;if(p!=null)a.connect(p);}});put(two,"Другой телефон",new OnClickListener(){public void onClick(View v){leave();a.openPhones();}});}
+  else if(m.equals("CONNECTED")){if(waiting){title.setText("Открываю "+app);put(one,null,null);put(two,"Отмена",stop);}else{title.setText(app+" работает");put(one,"Вернуться",new Tap(){void go(){a.returnToProjection();}});put(two,"Отключить",stop);}}
+  else if(m.equals("NOT_ANSWERING")){title.setText(tel+" не отвечает");hint.setText("Разблокируй его и проверь Bluetooth");put(one,"Ещё раз",new Tap(){void go(){a.retry();}});put(two,"Отмена",stop);}
+  else if(m.equals("FAILED")){final LinkProblem q=x.home.link.problem;String k=q.name();boolean on=k.equals("BLUETOOTH_OFF")||k.equals("WIFI_OFF")||k.equals("LOCATION_OFF"),busy=k.equals("WIFI_DIRECT_TAKEN");title.setText("Не подключилось");
+   hint.setText(k.equals("BLUETOOTH_OFF")?"Bluetooth в магнитоле выключен":k.equals("WIFI_OFF")?"Wi-Fi в магнитоле выключен":k.equals("LOCATION_OFF")?"Местоположение в магнитоле выключено":busy?"Связь занята другой программой":k.equals("PHONE_NOT_PAIRED")||k.equals("PAIRING_LOST")?"Свяжи телефон с магнитолой по Bluetooth":k.equals("PHONE_DID_NOT_JOIN")||k.equals("PHONE_REFUSED_WIFI")?"Включи Wi-Fi на телефоне":"Разблокируй телефон и держи рядом");
+   put(one,on?"Включить":busy?"Освободить":"Ещё раз",on?new Tap(){void go(){a.fix(q);}}:busy?new Tap(){void go(){if(waiting)a.openHome();else a.freeWifiDirect();}}:new Tap(){void go(){a.retry();}});
+   if(waiting)put(two,"Отмена",new Tap(){void go(){a.dismissFailure();}});else put(two,"Подробнее",new Tap(){void go(){leave();}});}
+  else{String n=x.home.defaultPhone.name;title.setText(n==null||n.length()==0?tel:n);put(one,"Подключить",new Tap(){void go(){PairedPhone p=u.home.defaultPhone;if(p!=null)a.connect(p);}});put(two,"Другой телефон",new Tap(){void go(){leave();a.openPhones();}});}
   setVisibility(VISIBLE);spin();}
  // ---- how long it took, for the report in "Мой экран"
  static long from,at;static int step;static String log="",was="";
