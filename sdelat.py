@@ -103,6 +103,7 @@ for f in('CarPlayHostActivity.smali','AdvancedSettings$all$35.smali'): off(find(
 f=D+'/AndroidManifest.xml';t=rd(f);t=t.replace(f'package="{OLD}"',f'package="{NEW}"')
 t=re.sub(r'(android:(?:authorities|taskAffinity|permission|readPermission|writePermission)=")com\.carlink\.app',r'\g<1>'+NEW,t)
 t=re.sub(r'(<(?:uses-)?permission [^>]*android:name=")com\.carlink\.app',r'\g<1>'+NEW,t);t=re.sub(r'(<action android:name=")com\.carlink\.app',r'\g<1>'+NEW,t)
+t,k=re.subn(r'\s*<intent-filter>\s*<action android:name="android.intent.action.MAIN"/>\s*<category android:name="android.intent.category.CAR_DOCK"/>\s*<category android:name="android.intent.category.DEFAULT"/>\s*</intent-filter>','',t);assert k==1
 wr(f,t);left=[l.strip()[:160] for l in t.split('\n') if re.search(r'"com\.carlink\.app[^"]*"',l) and not re.search(r'android:name="com\.carlink\.app\.[\w.$]+"|targetActivity',l)];print('left in manifest',left)
 for f in glob.glob(D+'/smali*/com/**/*.smali',recursive=True):
     t=rd(f)
@@ -110,7 +111,7 @@ for f in glob.glob(D+'/smali*/com/**/*.smali',recursive=True):
     u=re.sub(r'"com\.carlink\.app("|\.(?:action|extra|permission)\.|\.hudtest|\.update\.INSTALL_STATUS)',lambda m:'"'+NEW+m[1],t)
     if f.endswith('ProjectionVisibility.smali'): pass
     if u!=t: wr(f,u)
-f=D+'/apktool.yml';t=rd(f);t=re.sub(r'versionCode: \d+','versionCode: 1003',t);t=re.sub(r'versionName: .*','versionName: 1.2',t);wr(f,t)
+f=D+'/apktool.yml';t=rd(f);t=re.sub(r'versionCode: \d+','versionCode: 1004',t);t=re.sub(r'versionName: .*','versionName: 1.3',t);wr(f,t)
 # ---- font: the same Inter, whole, with Cyrillic
 for a,b in{'carlink_inter_regular':'Inter-Regular','carlink_inter_medium':'Inter-Medium','carlink_inter_semibold':'Inter-SemiBold','carlink_inter_display_semibold':'InterDisplay-SemiBold','carlink_geist_light':'Inter-Light','carlink_geist_regular':'Inter-Regular','carlink_geist_medium':'Inter-Medium'}.items(): shutil.copy(f'{F}/{b}.ttf',f'{D}/res/font/{a}.ttf')
 for a in glob.glob(H+'/res/**/*.xml',recursive=True): shutil.copy(a,D+'/res/'+os.path.relpath(a,H+'/res'))
