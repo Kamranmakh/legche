@@ -117,6 +117,12 @@ t=t[:i]+'    const v8, 0x8800\n\n'+t[i:];wr(f,t)
 # ---- three fingers up or down: volume
 f=find('CarLinkApplication.smali');t=rd(f);i=t.index('.method public final onCreate()V');m=re.compile(r'\.locals \d+\n').search(t,i);t=t[:m.end()]+'\n    invoke-static/range {p0 .. p0}, Luz/myscreen/phone/Hand;->on(Landroid/app/Application;)V\n'+t[m.end():];wr(f,t)
 f=D+'/AndroidManifest.xml';t=rd(f);t=t.replace('<application ','<uses-permission android:name="android.permission.INJECT_EVENTS"/>\n    <application ',1);wr(f,t)
+# ---- the head unit microphone is poor: CarPlay declares none, so Siri and calls use the iPhone's own mic
+f=find('CarPlayHostActivity.smali');t=rd(f)
+for pair in ('v3, v2','v0, v5'):
+    reg=pair.split(',')[0]
+    one(f,f'iget-boolean {pair}, Lcom/shilapi/xcertplay/CarPlayHostActivity;->microphoneAvailable:Z',f'const/4 {reg}, 0x0')
+    t=rd(f)
 # ---- own name for Android
 f=D+'/AndroidManifest.xml';t=rd(f);t=t.replace(f'package="{OLD}"',f'package="{NEW}"')
 t=re.sub(r'(android:(?:authorities|taskAffinity|permission|readPermission|writePermission)=")com\.carlink\.app',r'\g<1>'+NEW,t)
@@ -129,7 +135,7 @@ for f in glob.glob(D+'/smali*/com/**/*.smali',recursive=True):
     u=re.sub(r'"com\.carlink\.app("|\.(?:action|extra|permission)\.|\.hudtest|\.update\.INSTALL_STATUS)',lambda m:'"'+NEW+m[1],t)
     if f.endswith('ProjectionVisibility.smali'): pass
     if u!=t: wr(f,u)
-f=D+'/apktool.yml';t=rd(f);t=re.sub(r'versionCode: \d+','versionCode: 1012',t);t=re.sub(r'versionName: .*','versionName: 1.11',t);wr(f,t)
+f=D+'/apktool.yml';t=rd(f);t=re.sub(r'versionCode: \d+','versionCode: 1013',t);t=re.sub(r'versionName: .*','versionName: 1.12',t);wr(f,t)
 # ---- font: the same Inter, whole, with Cyrillic
 for a,b in{'carlink_inter_regular':'Inter-Regular','carlink_inter_medium':'Inter-Medium','carlink_inter_semibold':'Inter-SemiBold','carlink_inter_display_semibold':'InterDisplay-SemiBold','carlink_geist_light':'Inter-Light','carlink_geist_regular':'Inter-Regular','carlink_geist_medium':'Inter-Medium'}.items(): shutil.copy(f'{F}/{b}.ttf',f'{D}/res/font/{a}.ttf')
 for a in glob.glob(H+'/res/**/*.xml',recursive=True): shutil.copy(a,D+'/res/'+os.path.relpath(a,H+'/res'))
