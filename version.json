@@ -1,13 +1,13 @@
 {
- "code": 16,
- "name": "3.2",
+ "code": 17,
+ "name": "3.3",
  "car": {
-  "apk": "Moy-ekran-avto-3.2.apk",
-  "sha": "755b4944fbc4498b673fcecf1d3cf42123219dea749bcb7d66d390bada595633"
+  "apk": "Moy-ekran-avto-3.3.apk",
+  "sha": "d5e1a604ebca1ca073b39b9ef9f983bdde5f4f6b8c46713ddb52610b572e55a8"
  },
  "phone": {
-  "apk": "Moy-ekran-avto-3.2-telefon.apk",
-  "sha": "c566f107ae313effe221211e7274e15c8c9139e01d488edfe199ebb9d3bf1595"
+  "apk": "Moy-ekran-avto-3.3-telefon.apk",
+  "sha": "8ce59b15f6b4e41c8c8c91086677a270178d8d374d8a3a2116ade654949a696a"
  },
  "more": [
   {
@@ -15,6 +15,13 @@
    "code": 32,
    "apk": "Okna-Android-32.apk.gz",
    "sha": "390df191e88b5d8292b93a0f7c99ca6b7c235532156b769f9bd41d067de682af"
+  },
+  {
+   "pkg": "uz.myscreen.phone",
+   "code": 1001,
+   "new": true,
+   "apk": "Telefon-1.0.apk",
+   "sha": "39809dee6dac226b4dce0a360c065bd082b44b709aeb75a1c7747d20e873c4e7"
   }
  ]
 }
