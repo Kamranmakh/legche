@@ -1,0 +1,19 @@
+package uz.myscreen.phone;
+import android.app.*;import android.content.*;import android.os.*;import android.view.*;import android.view.accessibility.AccessibilityEvent;
+/** Three fingers up or down over CarPlay, Android Auto and our pages: volume. "Мой экран" turns it and shows the number. */
+public class Hand implements Window.Callback{
+ public static void on(Application a){try{a.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks(){
+  public void onActivityResumed(Activity x){try{Window w=x.getWindow();Window.Callback c=w.getCallback();if(c!=null&&!(c instanceof Hand))w.setCallback(new Hand(x,c));}catch(Throwable t){}}
+  public void onActivityCreated(Activity x,Bundle b){}public void onActivityStarted(Activity x){}public void onActivityPaused(Activity x){}public void onActivityStopped(Activity x){}public void onActivitySaveInstanceState(Activity x,Bundle b){}public void onActivityDestroyed(Activity x){}});}catch(Throwable t){}}
+ final Context c;final Window.Callback o;final float k;boolean on;float y0;int last;
+ Hand(Context c,Window.Callback o){this.c=c.getApplicationContext();this.o=o;android.util.DisplayMetrics m=c.getResources().getDisplayMetrics();k=Math.max(m.widthPixels,m.heightPixels)/1280f;}
+ static float mid(MotionEvent e){float s=0;for(int i=0;i<e.getPointerCount();i++)s+=e.getY(i);return s/e.getPointerCount();}
+ void say(int d,boolean b){try{c.sendBroadcast(new Intent().setClassName("uz.myscreen.car","uz.myscreen.car.Vol").putExtra("d",d).putExtra("b",b).addFlags(Intent.FLAG_RECEIVER_FOREGROUND));}catch(Throwable t){}}
+ public boolean dispatchTouchEvent(MotionEvent e){int a=e.getActionMasked(),n=e.getPointerCount();if(a==0)on=false;
+  if(!on){if(a!=MotionEvent.ACTION_POINTER_DOWN||n<3)return o.dispatchTouchEvent(e);on=true;last=0;y0=mid(e);MotionEvent x=MotionEvent.obtain(e);x.setAction(MotionEvent.ACTION_CANCEL);o.dispatchTouchEvent(x);x.recycle();say(0,true);return true;}
+  if(a==MotionEvent.ACTION_POINTER_DOWN)y0=mid(e)+last*28*k;else if(a==2&&n>=3){int d=Math.round((y0-mid(e))/(28*k));if(d!=last){last=d;say(d,false);}}return true;}
+ public boolean dispatchKeyEvent(KeyEvent e){return o.dispatchKeyEvent(e);}public boolean dispatchKeyShortcutEvent(KeyEvent e){return o.dispatchKeyShortcutEvent(e);}public boolean dispatchTrackballEvent(MotionEvent e){return o.dispatchTrackballEvent(e);}public boolean dispatchGenericMotionEvent(MotionEvent e){return o.dispatchGenericMotionEvent(e);}
+ public boolean dispatchPopulateAccessibilityEvent(AccessibilityEvent e){return o.dispatchPopulateAccessibilityEvent(e);}public View onCreatePanelView(int i){return o.onCreatePanelView(i);}public boolean onCreatePanelMenu(int i,Menu m){return o.onCreatePanelMenu(i,m);}public boolean onPreparePanel(int i,View v,Menu m){return o.onPreparePanel(i,v,m);}public boolean onMenuOpened(int i,Menu m){return o.onMenuOpened(i,m);}
+ public boolean onMenuItemSelected(int i,MenuItem m){return o.onMenuItemSelected(i,m);}public void onWindowAttributesChanged(WindowManager.LayoutParams p){o.onWindowAttributesChanged(p);}public void onContentChanged(){o.onContentChanged();}public void onWindowFocusChanged(boolean f){o.onWindowFocusChanged(f);}public void onAttachedToWindow(){o.onAttachedToWindow();}public void onDetachedFromWindow(){o.onDetachedFromWindow();}public void onPanelClosed(int i,Menu m){o.onPanelClosed(i,m);}
+ public boolean onSearchRequested(){return o.onSearchRequested();}public boolean onSearchRequested(SearchEvent e){return o.onSearchRequested(e);}public ActionMode onWindowStartingActionMode(ActionMode.Callback b){return o.onWindowStartingActionMode(b);}public ActionMode onWindowStartingActionMode(ActionMode.Callback b,int t){return o.onWindowStartingActionMode(b,t);}public void onActionModeStarted(ActionMode m){o.onActionModeStarted(m);}public void onActionModeFinished(ActionMode m){o.onActionModeFinished(m);}
+}
