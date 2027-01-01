@@ -18,10 +18,10 @@
   },
   {
    "pkg": "uz.myscreen.phone",
-   "code": 1010,
+   "code": 1013,
    "new": true,
-   "apk": "Telefon-1.9.apk",
-   "sha": "38e3649e2d521b37e0b8658a1c1a6055912a458ba9f53cc3a1d7a1948eada513"
+   "apk": "Telefon-1.12.apk",
+   "sha": "e46b37bbb0c069b6a5f48aa4e4bff6c519b0ccbbb0c60b3e555adb735fd459c2"
   }
  ]
 }
