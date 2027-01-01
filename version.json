@@ -1,12 +1,12 @@
 {
- "code": 10,
- "name": "2.6",
+ "code": 11,
+ "name": "2.7",
  "car": {
-  "apk": "Moy-ekran-avto-2.6.apk",
-  "sha": "f861d9ed6cec3c05c3f59e6359a03d79561b13a3b841cac1ee70ea999c49e3e0"
+  "apk": "Moy-ekran-avto-2.7.apk",
+  "sha": "46f06f48888b5d5af2496f737a80f86bb71c04d7f45a92a3f6ef46ec679ffa7e"
  },
  "phone": {
-  "apk": "Moy-ekran-avto-2.6-telefon.apk",
-  "sha": "bc358d6e19653e6645108443b88e377e610f5ddf5c7e0097f54c60e329fdc904"
+  "apk": "Moy-ekran-avto-2.7-telefon.apk",
+  "sha": "63b9d35419c784b8ecec5ec0bc359eae02b8ae5cdff8ed59f2785b0b348807a9"
  }
 }
