@@ -70,7 +70,7 @@ for d in('values','values-night'):
     for k,v in{'carlink_window_background':'#ff000000','carlink_window_surface':'#ff000000','carlink_accent':'#ffb8c4f8','carlink_icon_background':'#ff26345c'}.items(): t=re.sub(rf'(<color name="{k}">)[^<]*',rf'\g<1>{v}',t)
     wr(f,t)
 # ---- always dark, no first-time questions, no author's updater
-P=find('UiPreferences.smali');one(P,'ThemeMode;->FOLLOW_SYSTEM:','ThemeMode;->DARK:')
+P=find('UiPreferences.smali');one(P,'sget-object v0, Lcom/carlink/app/ui/theme/ThemeMode;->FOLLOW_SYSTEM:Lcom/carlink/app/ui/theme/ThemeMode;','const-string v0, "DARK"\n\n    invoke-static {v0}, Lcom/carlink/app/ui/theme/ThemeMode;->valueOf(Ljava/lang/String;)Lcom/carlink/app/ui/theme/ThemeMode;\n\n    move-result-object v0')
 f=find('CarLinkAppKt$$ExternalSyntheticLambda2.smali');t=rd(f);i=t.index('"setup_done"');j=t.index('if-nez',i);t=t[:i]+re.sub(r'move-result (v\d+)',r'const/4 \1, 0x1',re.sub(r'invoke-interface \{[^}]*\}, Landroid/content/SharedPreferences;->getBoolean\(Ljava/lang/String;Z\)Z\s*','',t[i:j],count=1),count=1)+t[j:];wr(f,t)
 f=find('HomeActivity$autoUpdateCheck$1.smali');t=rd(f);i=t.index('.method public final run()V');j=t.index('.end method',i);wr(f,t[:i]+'.method public final run()V\n    .locals 0\n\n    return-void\n'+t[j:])
 # ---- rows that are not for one own car: brand, set up again, reports to the author
@@ -111,7 +111,7 @@ for f in glob.glob(D+'/smali*/com/**/*.smali',recursive=True):
     u=re.sub(r'"com\.carlink\.app("|\.(?:action|extra|permission)\.|\.hudtest|\.update\.INSTALL_STATUS)',lambda m:'"'+NEW+m[1],t)
     if f.endswith('ProjectionVisibility.smali'): pass
     if u!=t: wr(f,u)
-f=D+'/apktool.yml';t=rd(f);t=re.sub(r'versionCode: \d+','versionCode: 1004',t);t=re.sub(r'versionName: .*','versionName: 1.3',t);wr(f,t)
+f=D+'/apktool.yml';t=rd(f);t=re.sub(r'versionCode: \d+','versionCode: 1005',t);t=re.sub(r'versionName: .*','versionName: 1.4',t);wr(f,t)
 # ---- font: the same Inter, whole, with Cyrillic
 for a,b in{'carlink_inter_regular':'Inter-Regular','carlink_inter_medium':'Inter-Medium','carlink_inter_semibold':'Inter-SemiBold','carlink_inter_display_semibold':'InterDisplay-SemiBold','carlink_geist_light':'Inter-Light','carlink_geist_regular':'Inter-Regular','carlink_geist_medium':'Inter-Medium'}.items(): shutil.copy(f'{F}/{b}.ttf',f'{D}/res/font/{a}.ttf')
 for a in glob.glob(H+'/res/**/*.xml',recursive=True): shutil.copy(a,D+'/res/'+os.path.relpath(a,H+'/res'))
