@@ -37,6 +37,8 @@ public class Load extends FrameLayout{
  protected void onDetachedFromWindow(){super.onDetachedFromWindow();if(turn!=null)turn.cancel();turn=null;h.removeCallbacks(late);if(home==this)home=null;if(car==this)car=null;}
  public void onWindowFocusChanged(boolean f){super.onWindowFocusChanged(f);if(f&&!waiting&&away&&SystemClock.uptimeMillis()-awayAt>1500&&now.equals("CONNECTING")){away=false;setVisibility(VISIBLE);}spin();}
  void spin(){boolean on=isShown()&&isAttachedToWindow()&&!now.equals("READY_PHONE")&&!now.equals("NOT_ANSWERING")&&!now.equals("FAILED");try{if(on&&turn==null){turn=ObjectAnimator.ofFloat(ring,"rotation",ring.getRotation(),ring.getRotation()+360);turn.setDuration(9000);turn.setInterpolator(new android.view.animation.LinearInterpolator());turn.setRepeatCount(-1);turn.start();}else if(!on&&turn!=null){turn.cancel();turn=null;}}catch(Throwable t){turn=null;}}
+ static boolean db(PairedPhone p){return p.kind==PhoneKind.ANDROID;}
+ static boolean eq(PairedPhone a,PairedPhone b){return a==b||a.name!=null&&a.name.equals(b.name);}
  static boolean android(HomeUi u){LinkState l=u.home.link;if(l.engine!=null)return l.engine==Engine.ANDROID_AUTO;return u.home.defaultPhone!=null&&u.home.defaultPhone.kind==PhoneKind.ANDROID;}
  final Runnable late=new Runnable(){public void run(){if(now.equals("CONNECTING"))hint.setText("Разблокируй телефон и держи рядом");}};
  void put(TextView t,String w,OnClickListener c){t.setVisibility(w==null?GONE:VISIBLE);t.setText(w==null?"":w);t.setOnClickListener(c);}
@@ -51,7 +53,12 @@ public class Load extends FrameLayout{
    hint.setText(k.equals("BLUETOOTH_OFF")?"Bluetooth в магнитоле выключен":k.equals("WIFI_OFF")?"Wi-Fi в магнитоле выключен":k.equals("LOCATION_OFF")?"Местоположение в магнитоле выключено":busy?"Связь занята другой программой":k.equals("PHONE_NOT_PAIRED")||k.equals("PAIRING_LOST")?"Свяжи телефон с магнитолой по Bluetooth":k.equals("PHONE_DID_NOT_JOIN")||k.equals("PHONE_REFUSED_WIFI")?"Включи Wi-Fi на телефоне":"Разблокируй телефон и держи рядом");
    put(one,on?"Включить":busy?"Освободить":"Ещё раз",on?new Tap(){void go(){a.fix(q);}}:busy?new Tap(){void go(){if(waiting)a.openHome();else a.freeWifiDirect();}}:new Tap(){void go(){a.retry();}});
    if(waiting)put(two,"Отмена",new Tap(){void go(){a.dismissFailure();}});else put(two,"Подробнее",new Tap(){void go(){leave();}});}
-  else{String n=x.home.defaultPhone.name;title.setText(n==null||n.length()==0?tel:n);put(one,"Подключить",new Tap(){void go(){PairedPhone p=u.home.defaultPhone;if(p!=null)a.connect(p);}});put(two,"Другой телефон",new Tap(){void go(){leave();a.openPhones();}});}
+  else{PairedPhone d=x.home.defaultPhone,other=null;java.util.List<PairedPhone> ps=x.home.phones;
+   if(ps!=null)for(PairedPhone q:ps){if(q==null||q.kind==null)continue;if(d==null)d=q;else if(q.kind!=d.kind&&!eq(q,d)){other=q;break;}}
+   if(other!=null){final PairedPhone pa=d,pb=other;title.setText("Какой телефон?");hint.setText("");
+    put(one,db(pa)?"Android Auto":"CarPlay",new Tap(){void go(){a.connect(pa);}});put(two,db(pb)?"Android Auto":"CarPlay",new Tap(){void go(){a.connect(pb);}});}
+   else{final PairedPhone p=d;String n=p==null?null:p.name;title.setText(n==null||n.length()==0?tel:n);
+    put(one,"Подключить",new Tap(){void go(){if(p!=null)a.connect(p);}});put(two,"Другой телефон",new Tap(){void go(){leave();a.openPhones();}});}}
   setVisibility(VISIBLE);spin();}
  // ---- how long it took, for the report in "Мой экран"
  static long from,at;static int step;static String log="",was="";
