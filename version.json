@@ -1,12 +1,12 @@
 {
- "code": 11,
- "name": "2.7",
+ "code": 12,
+ "name": "2.8",
  "car": {
-  "apk": "Moy-ekran-avto-2.7.apk",
-  "sha": "46f06f48888b5d5af2496f737a80f86bb71c04d7f45a92a3f6ef46ec679ffa7e"
+  "apk": "Moy-ekran-avto-2.8.apk",
+  "sha": "472fd138f433ad413710bc1ee4fabc33ad8fec92c1b29d9127003e77991d654b"
  },
  "phone": {
-  "apk": "Moy-ekran-avto-2.7-telefon.apk",
-  "sha": "63b9d35419c784b8ecec5ec0bc359eae02b8ae5cdff8ed59f2785b0b348807a9"
+  "apk": "Moy-ekran-avto-2.8-telefon.apk",
+  "sha": "dcc1e8f7ee8b2489cc4cb43dddb4bcf8ccea9d1a571f31d5b33ca1faba0fa96f"
  }
 }
