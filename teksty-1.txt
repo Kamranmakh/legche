@@ -1,0 +1,574 @@
+app_name|Телефон
+notification_channel_launch|Открыть
+notification_phone_ready|%1$s рядом. Нажми, чтобы подключить.
+notification_open|Нажми, чтобы открыть.
+~notification_channel_android_auto|Подключение Android Auto
+~back|Назад
+~transport_wireless|Без провода
+~transport_cable|Кабель
+~transport_usb_cable|Кабель USB
+~transport_plugged_in|Подключён по USB
+~state_on|Вкл.
+~state_off|Выкл.
+~state_selected|Выбрано
+~home_settings|Настройки
+~home_eyebrow_setup|Настройка
+~home_eyebrow_ready|Готово
+~home_eyebrow_connecting|Подключаю
+~home_eyebrow_connected|Подключено
+~home_eyebrow_problem|Нужно внимание
+~home_permission_title|Нужно разрешение
+~home_permission_body|Чтобы найти телефон, нужен доступ к устройствам рядом и к местоположению.
+~home_permission_action|Разрешить
+~home_bt_off_title|Bluetooth выключен
+~home_bt_off_body|Включи его для подключения без провода или вставь кабель.
+~home_bt_off_action|Включить Bluetooth
+~home_ready_title|Поднеси телефон или вставь кабель
+~home_ready_body|iPhone откроет CarPlay, Android - Android Auto.
+~home_pair_action|Добавить телефон
+~home_ready_phone_title|Подключить %1$s?
+~home_ready_phone_body|%1$s, %2$s. Можно и по кабелю.
+~home_connect|Подключить
+~home_paused|Автоподключение на паузе
+~home_resume|Продолжить
+~home_connecting_title|Запускаю %1$s
+~home_connecting_body|Держи %1$s разблокированным. Обычно это несколько секунд.
+~home_cancel|Отмена
+~home_step_reaching|Ищу телефон
+~home_step_answered|Телефон ответил
+~home_step_linking|Соединяю
+~home_step_picture|Картинка
+~home_step_of|Шаг %1$d из %2$d · %3$s
+~home_connected_title|%1$s работает
+~home_return|Вернуться в %1$s
+~home_disconnect|Отключить
+~home_try_again|Ещё раз
+~home_diagnostics|Проверка
+~home_error_auth_title|CarPlay не может войти
+~home_error_auth_body|В этой сборке нет файлов, нужных для CarPlay. iPhone не подключится.
+~home_error_iphone_title|Сначала добавь iPhone
+~home_error_iphone_body|Свяжи его один раз по Bluetooth или вставь кабель: с кабелем связывать не нужно.
+~home_error_hotspot_details_title|Добавь точку доступа машины
+~home_error_hotspot_details_body|Телефону один раз нужны её имя и пароль. Дальше подключится сам.
+~home_error_hotspot_off_title|Точка доступа выключена
+~home_error_hotspot_off_body|Включи её здесь. Когда вернёшься, попробую снова.
+~home_error_hotspot_off_body_direct_crashes|Эта магнитола перезагружается от Wi-Fi Direct, поэтому нужна точка доступа.
+~home_error_hotspot_off_body_no_direct|Здесь нет Wi-Fi Direct, поэтому нужна точка доступа.
+~home_error_wifi_details_title|Добавь пароль от Wi-Fi
+~home_error_wifi_details_body|Телефон получит его отсюда и подключится сам.
+~home_error_wifi_not_joined_title|Магнитола не в твоём Wi-Fi
+~home_error_wifi_not_joined_body|Магнитола и телефон должны быть в одной сети.
+~home_error_engine_title|Не подключилось
+~home_error_engine_body|%1$s неожиданно остановился. Попробуй ещё раз.
+~battery_car|Машина
+~battery_phone|Телефон
+~battery_device|Магнитола
+~battery_desc|%1$s, заряд %2$d процентов
+~battery_charging_desc|%1$s, заряд %2$d процентов, заряжается
+~home_chip_network|Сеть
+~home_chip_phone|Телефон
+~home_bt_chip_on|Вкл.
+~home_forget_title|Забыть %1$s?
+~home_forget_body|Магнитола забудет этот телефон и его связь по Bluetooth. Если сама не сможет, откроются настройки Bluetooth.
+~home_forget_action|Забыть
+~home_add_phone|Добавить телефон
+~home_new_iphone|Новый iPhone, через Bluetooth магнитолы
+~home_new_android|Новый Android, через Bluetooth магнитолы
+~choose_phone_title|Подключаются два телефона
+~choose_phone_body|iPhone и Android подключаются одновременно. Выбери нужный.
+~choose_phone_later|Не сейчас
+~choose_bt_body|Здесь два Bluetooth: модуль магнитолы и Android. Выбери тот, с которым связан телефон.
+~choose_bt_module|Модуль магнитолы
+~choose_bt_module_body|Телефоны добавляются в Bluetooth магнитолы
+~choose_bt_android|Bluetooth этого экрана
+~choose_bt_android_body|Телефоны добавляются в настройках Android
+~home_bt_chip_module|Модуль
+~home_ready_module_body|Bluetooth здесь - отдельный модуль. Свяжи телефон в Bluetooth магнитолы, после первого подключения он появится здесь.
+~home_bt_chip_off|Выкл.
+~home_bt_no_permission|Нет доступа
+~home_bt_chip_unsupported|Недоступен
+~home_error_own_hotspot_title|Это Wi-Fi твоего же телефона
+~home_error_own_hotspot_body|Телефон не может войти в свою точку доступа. Нужна другая сеть.
+~home_error_maybe_own_hotspot_body|Если "%1$s" раздаёт сам телефон, он в неё не войдёт. Если нет, проверь пароль.
+~home_net_same_wifi|Один Wi-Fi · быстрее всего
+~home_net_same_wifi_named|%1$s · быстрее всего
+~home_net_hotspot|Точка доступа
+~home_net_server|Сервер Android Auto
+~home_network_sheet_title|Как подключаться
+~home_network_sheet_now|Связь начинается по Bluetooth, картинка и звук идут по Wi-Fi. Сейчас: %1$s.
+~home_no_phones|Телефонов пока нет
+PL ~home_phone_count|%1$d тел.
+~home_phones_title|Телефоны
+~home_phones_hint|Нажми на телефон, чтобы подключить.
+~home_kind_title|Какой это телефон?
+~home_kind_body|Для iPhone - CarPlay, для Android - Android Auto.
+~home_error_is_android_title|Похоже, это Android
+~home_error_is_android_body|CarPlay работает только с iPhone. Для этого телефона нужен Android Auto.
+~home_error_is_iphone_title|Похоже, это iPhone
+~home_error_is_iphone_body|Android Auto работает только с Android. Для этого телефона нужен CarPlay.
+~home_use_engine|Открыть %1$s
+~home_use_engine_anyway|Всё равно %1$s
+~home_wrong_type|Не тот телефон?
+~home_change_type|Сменить тип %1$s
+~notice_type_android|Подключаю Android Auto: это Android
+~notice_type_iphone|Подключаю CarPlay: это iPhone
+~home_kind_android|Телефон Android
+~home_switch_title|Перейти на %1$s?
+~home_switch_body|%1$s остановится.
+~home_switch_action|Перейти
+~home_path_same_wifi|твой Wi-Fi
+~home_path_hotspot|точка доступа
+~home_path_server|сервер Android Auto
+~home_same_wifi_title|Пароль от %1$s
+~home_wifi_dialog_title|Добавь свой Wi-Fi
+~home_wifi_dialog_body|Сохранится на магнитоле, и подключение начнётся снова.
+~home_same_wifi_password|Пароль Wi-Fi
+~home_same_wifi_save|Сохранить
+~home_same_wifi_enter|Ввести пароль
+~home_same_wifi_invalid|В пароле от 8 до 63 знаков.
+~home_same_wifi_open|Оставь пустым, только если сеть без пароля.
+~home_wifi_change_name|Изменить имя сети
+~home_connecting_android_wireless|Жду, когда %1$s запустит Android Auto. Если ничего не происходит, выключи и включи Bluetooth на телефоне.
+~home_connecting_connect_bluetooth|Подключи %1$s по Bluetooth. Android Auto запустится сам.
+~home_bluetooth_settings|Настройки Bluetooth
+~home_eyebrow_not_answering|Нет ответа
+~home_not_answering_title|Телефон не отвечает
+~home_not_answering_title_iphone|iPhone не отвечает по Bluetooth
+~home_not_answering_body_iphone|Разблокируй %1$s и проверь, что Bluetooth включён, или вставь кабель. Если не помогло, на iPhone: Настройки › Основные › CarPlay - машина должна быть в списке.
+~home_not_answering_body_usb|Разблокируй %1$s и подтверди запрос на его экране. Если ничего нет, вынь кабель и вставь снова.
+~home_server_waiting|Ищу сервер Android Auto на %1$s. Магнитола должна быть в точке доступа телефона. На телефоне в настройках Android Auto нажимай на версию, пока не откроется режим разработчика, затем в меню выбери "Start head unit server".
+~home_not_answering_body_android|Включи на %1$s Bluetooth, разблокируй и держи рядом. Android Auto запустится сам.
+~home_error_bt_off_title|Bluetooth выключен
+~home_error_bt_off_body|Подключение без провода начинается по Bluetooth.
+~home_error_not_paired_title|Телефон ещё не связан
+~home_error_not_paired_body|На телефоне открой Bluetooth и выбери эту магнитолу.
+~home_error_pairing_lost_title|%1$s нужно связать заново
+~home_error_pairing_lost_body|На телефоне забудь магнитолу в Bluetooth, потом свяжи снова.
+~home_error_pairing_lost_phone|Твой телефон
+~home_open_bluetooth_settings|Настройки Bluetooth
+~notice_call_microphone|Отвечай на этом экране, а не в окне звонка магнитолы.
+~message_direct_video|Прямой вывод видео включён. Меняется в Настройки › Экран.
+~message_bluetooth_again|Android Auto не запустился. Выключи и включи Bluetooth на телефоне.
+~message_hotspot_unreadable|Не вижу данные точки доступа. Впиши имя и пароль в Настройки › Подключение.
+~message_close|Закрыть
+~home_error_wifi_off_title|Wi-Fi выключен
+~home_error_wifi_off_body|Картинка идёт по Wi-Fi. Подключать магнитолу к сети не нужно, просто включи его.
+~home_error_location_off_title|Местоположение выключено
+~home_error_location_off_body|Пока оно выключено, Android не показывает телефоны и сети рядом.
+~home_error_mic_privacy_title|Микрофон отключён
+~home_error_mic_privacy_body|Без него Android не пускает телефоны по USB. Включи и вставь кабель снова.
+~home_error_camera_privacy_title|Камера отключена
+~home_error_camera_privacy_body|Без неё Android не пускает этот телефон по USB. Включи и вставь кабель снова.
+~home_error_permissions_title|Нужны разрешения
+~home_error_permissions_body|Чтобы подключить телефон, нужен доступ к устройствам рядом и местоположению.
+~home_error_overlay_title|Разреши открываться поверх других программ
+~home_error_overlay_body|Тогда CarPlay и Android Auto появятся сразу, как подключится телефон.
+~home_overlay_ask_title|Плавающая кнопка не может появиться
+~home_overlay_ask_body|Ей нужен показ поверх других программ
+~home_error_overlay_engine_body|Тогда %1$s появится сразу, как подключится телефон.
+~home_error_vpn_title|Разреши подключение CarPlay
+~home_error_vpn_body|CarPlay по кабелю идёт через внутреннее соединение. Android спросит один раз.
+~home_error_refused_title|Телефон не вошёл в Wi-Fi
+~home_error_refused_body|Возможно, неверный пароль или сеть не пустила телефон.
+~home_error_unreached_title|Не подключилось по Wi-Fi
+~home_error_unreached_body|Телефон получил данные Wi-Fi, но не открыл %1$s. Возможно, сеть это запрещает.
+~home_error_not_joined_title|iPhone не вошёл в Wi-Fi машины
+~home_error_not_joined_phone_title|Телефон не вошёл в Wi-Fi машины
+~home_error_not_joined_body|Данные он получил. Проверь, что на телефоне включён Wi-Fi.
+~home_error_car_wifi_title|Магнитола не смогла включить Wi-Fi связь
+~home_error_direct_taken_title|Открыто другое соединение Wi-Fi Direct
+~home_error_direct_taken_body|Закрой его. Если не поможет, перезагрузи магнитолу.
+~home_error_car_wifi_body|Выключи и включи Wi-Fi здесь. Когда вернёшься, попробую снова.
+~home_error_mfi_chip_title|Чип CarPlay не отвечает
+~home_error_mfi_chip_body|С iPhone всё в порядке. Перезагрузи магнитолу.
+~home_error_auth_failed_title|CarPlay не смог войти
+~home_error_auth_failed_body|Проверка не прошла. Попробуй ещё раз.
+~home_error_refused_body_direct|Выключи и включи Wi-Fi на телефоне и попробуй снова.
+~home_error_no_answer_body_usb|Разблокируй телефон и подтверди запрос на его экране.
+~home_error_weak_body_usb|Вынь кабель и вставь снова или возьми другой.
+~home_back|Назад
+~home_error_own_hotspot_body_try_direct|Телефон не может войти в свою точку доступа. Wi-Fi Direct обойдётся без неё.
+~home_error_maybe_own_hotspot_body_try_direct|"%1$s" может раздавать сам телефон, тогда он в неё не войдёт. Wi-Fi Direct обойдётся без неё.
+~home_error_refused_body_try_direct|Возможно, неверный пароль или сеть не пустила. Для Wi-Fi Direct пароль не нужен.
+~home_error_unreached_body_try_direct|Телефон не открыл %1$s в этой сети. Попробуй Wi-Fi Direct.
+~home_error_not_joined_body_try_direct|Данные получил, но в сеть не вошёл. Попробуй Wi-Fi Direct.
+~home_error_car_wifi_body_try_direct|Точка доступа не включилась. Wi-Fi Direct работает без неё.
+~home_error_password_missing_body|Сеть сохранена без пароля. Если он есть, добавь.
+~home_error_refused_body_retry|Выключи и включи Wi-Fi на телефоне. Если не поможет, проверь пароль.
+~home_error_unreached_body_retry|Телефон получил данные, но не открыл %1$s. Выключи и включи на нём Wi-Fi.
+~home_error_wifi_other_title|Магнитола не в сети %1$s
+~home_error_wifi_other_body|Сейчас она в %1$s, а настроена сеть %2$s.
+~home_use_wifi_instead|Добавить %1$s
+~home_error_bt_unusable_title|Bluetooth не видит телефоны
+~home_error_bt_unusable_body|Bluetooth здесь не отвечает. Подключи кабелем.
+~home_error_weak_title|Связь прервалась
+~home_error_weak_body|Держи телефон ближе к экрану и попробуй снова.
+~home_error_decoder_title|Не получилось показать картинку
+~home_error_decoder_body|Телефон подключился, но видео не пошло. Поможет картинка полегче.
+~home_error_no_answer_title|Телефон не ответил
+~home_error_no_answer_body|Разблокируй его и проверь, что Bluetooth включён.
+~home_error_bluetooth_title|Bluetooth не подключился
+~home_error_bluetooth_body|Выключи и включи Bluetooth на телефоне и попробуй снова.
+~home_error_external_bt_title|Без провода здесь пока нельзя
+~home_error_external_module_title|Модуль Bluetooth не ответил
+~home_error_external_module_body|Через этот модуль не получилось. Попробуй кабель.
+~home_error_external_bt_body|Bluetooth здесь - отдельный модуль, он не подходит. Попробуй кабель.
+~home_error_external_bt_denied_body|Bluetooth здесь - отдельный модуль, Android не даёт к нему доступ. Попробуй кабель.
+~home_error_external_bt_carplay_title|CarPlay без провода здесь пока нельзя
+~home_error_external_bt_carplay_body|Bluetooth здесь - отдельный модуль, CarPlay он не запускает. Попробуй кабель.
+~home_error_external_bt_carplay_denied_body|Bluetooth здесь - отдельный модуль, Android не даёт к нему доступ. Попробуй кабель.
+~home_use_screen_bt|Bluetooth этого экрана
+~home_how_to_connect|Как подключить кабелем
+~home_cable_only_title|Вставь кабель
+~home_cable_only_body|Без провода на этой магнитоле нельзя. Вставь кабель USB, CarPlay или Android Auto запустится сам.
+~home_cable_only_denied_body|Без провода на этой магнитоле нельзя. Вставь кабель USB, CarPlay или Android Auto запустится сам.
+~home_direct_restarted_title|Wi-Fi Direct перезагрузил магнитолу
+~home_direct_restarted_body|Подключайся через точку доступа машины: её имя и пароль впиши в Настройки › Подключение.
+~home_direct_restarted_use_hotspot|Точка доступа
+~home_direct_restarted_later|Не сейчас
+~home_cable_title|Подключение кабелем
+~home_cable_body|1. Вставь телефон в USB магнитолы кабелем, который передаёт данные.\n2. iPhone: CarPlay запустится сам. Android: разблокируй и разреши Android Auto.\n3. Если магнитола спросит, чем открыть, выбери "Телефон" и поставь "Всегда".
+~home_cable_ok|Понятно
+~home_error_usb_title|USB не подключился
+~home_error_usb_drop_title|USB постоянно отваливается
+~home_error_usb_drop_body|Разъёму может не хватать мощности для зарядки iPhone. Поможет зарядка слабее.
+~home_error_usb_body|Разблокируй телефон, подтверди запрос и вставь кабель снова.
+~home_fix_turn_on|Включить
+~home_fix_allow|Разрешить
+~home_fix_open_settings|Открыть настройки
+~home_fix_free_direct|Закрыть и попробовать снова
+~home_fix_open_wifi|Открыть Wi-Fi
+~home_fix_open_hotspot|Открыть точку доступа
+~switch_keep|Не сейчас
+~switch_via_usb|Подключён по USB
+~switch_via_wireless|Доступен без провода
+~notice_phone_other|телефон
+~notice_slow_reaching_iphone|Дольше обычного: ищу iPhone…
+~notice_slow_reaching_phone|Дольше обычного: ищу телефон…
+~notice_slow_handshake_iphone|Дольше обычного: iPhone отвечает…
+~notice_slow_handshake_phone|Дольше обычного: телефон отвечает…
+~notice_slow_linking|Дольше обычного: вхожу в Wi-Fi…
+~notice_slow_picture|Дольше обычного: запускаю картинку…
+~notice_no_picture|Звук есть, а картинки нет? Включи прямой вывод видео
+~home_direct_video_action|Включить и подключить снова
+~notice_wake_iphone|Дольше обычного: зову iPhone ещё раз…
+~notice_wake_phone|Дольше обычного: зову телефон ещё раз…
+~notice_restart_usb|Дольше обычного: перезапускаю USB…
+~notice_retry|Дольше обычного: пробую снова…
+~notice_fresh_wifi|Дольше обычного: переподключаю Wi-Fi…
+~notice_try_direct|Пробую Wi-Fi Direct
+~notice_try_hotspot|Пробую точку доступа
+~notice_turning_on_hotspot|Включаю точку доступа…
+~notice_try_same_wifi|Пробую твой Wi-Fi
+~notice_try_other|Пробую другой способ
+~notice_replug_iphone|Вынь iPhone и вставь снова
+~notice_replug_phone|Вынь телефон и вставь снова
+~notice_not_answering_iphone|iPhone пока не отвечает
+~notice_not_answering_phone|Телефон пока не отвечает
+~notice_retry_bluetooth_iphone|Пробую снова: iPhone не ответил по Bluetooth
+~notice_retry_bluetooth_phone|Пробую снова: телефон не ответил по Bluetooth
+~notice_retry_refused_iphone|Пробую снова: iPhone не принял Wi-Fi машины
+~notice_retry_refused_phone|Пробую снова: телефон не принял Wi-Fi машины
+~notice_retry_unreached_iphone|Пробую снова: iPhone не подключился по Wi-Fi
+~notice_retry_unreached_phone|Пробую снова: телефон не подключился по Wi-Fi
+~notice_retry_dropped|Пробую снова: связь прервалась
+~notice_retry_decoder|Пробую снова: не получилось показать картинку
+~notice_usb_dropping|CarPlay постоянно перезапускается. Поможет зарядка слабее: Настройки › Подключение.
+~notice_retry_usb|Пробую снова: USB перезапустился
+~notice_retry_plain|Пробую снова…
+~seconds_short|%1$s с
+~home_aa_on_screen|Android Auto на этом экране
+~home_open_aa_settings|Настройки Android Auto
+~home_error_hu_server_title|Запусти сервер Android Auto
+~home_error_hu_server_stuck_title|Перезапусти сервер Android Auto
+~home_error_hu_server_stuck_body|Он завис на прошлом подключении. Когда вернёшься, попробую снова.
+~home_error_hu_server_body|Он нужен, чтобы Android Auto работал на этом экране.
+~repair_action|Забыть и связать заново
+~repair_title|Забыть %1$s и связать заново?
+~repair_body|Магнитола забудет этот телефон и его историю. Дальше откроется Bluetooth: свяжи телефон снова. На телефоне тоже забудь магнитолу.
+~repair_confirm|Забыть и связать заново
+~repair_settings_detail|Если без провода постоянно не выходит: начать с нуля
+~home_another_phone|Другой телефон
+~home_last_used|последний
+~home_add_phone_hint|Свяжи его в Bluetooth телефона
+~home_add_phone_module_hint|Свяжи его в Bluetooth магнитолы
+~home_auto_title|Подключать автоматически
+~home_auto_body|Знакомые телефоны подключаются сами, когда рядом
+~home_line_cable|Кабель
+~home_line_plugged|Вставлен
+~home_line_use_cable|Нужен кабель
+~home_line_not_started|Не начато
+~home_line_starting|Запуск
+~home_line_hotspot_off|Точка выкл.
+~home_line_wifi_off|Wi-Fi выкл.
+~home_line_password|Пароль?
+~home_line_location_off|Место выкл.
+~home_line_not_joined|Не в сети
+~home_line_phone_hotspot|Своя точка
+~home_line_no_link|Нет связи
+~home_line_phone_not_joined|Не вошёл
+~home_line_no_start|Не запустилось
+~home_line_unusable|Недоступно
+~home_line_blocked|Закрыто
+~home_steps_title|Шаги
+~home_steps_joining_wifi|Вхожу в Wi-Fi
+~home_steps_usually|обычно %1$s
+~home_connection_title|Подключение
+PL ~home_connection_minutes|%1$d мин
+~home_kv_phone|Телефон
+~home_kv_running|Работает
+~home_kv_path|Связь
+~home_switch_phone_heading|Сменить телефон
+~home_switch_mini|Сменить
+~home_report_title|Сообщить о проблеме
+~home_report_preparing|Готовлю отчёт…
+~home_dock_diagnostics_value|Что проверить
+~home_dock_settings_value|Все настройки
+~home_failure_ways|Что ещё попробовать
+~home_error_no_answer_title_iphone|iPhone не ответил
+~home_error_wifi_details_title_named|Для "%1$s" нужен пароль
+~home_error_car_link_title|Bluetooth магнитолы занят или закрыт
+~home_error_car_link_freeze_body|Его может занимать встроенная программа Car Link 2.0. Останови её, и подключение начнётся снова.
+~home_fix_direct_once|Один раз через Wi-Fi Direct
+~home_fix_direct_once_sub|%1$s останется твоим выбором
+~home_fix_direct_blocked_sub|Раньше от него магнитола перезагружалась
+~home_fix_usual_way|Вернуться: %1$s
+~home_fix_check_password|Проверить пароль Wi-Fi
+~home_fix_cable|Подключить кабелем
+~home_fix_cable_sub|%1$s запустится сам
+~home_fix_cable_tips|Проверить кабель
+~home_fix_cable_tips_sub|Он должен передавать данные, а не только заряжать
+~home_fix_wireless|Подключить без провода
+~home_fix_wireless_sub|По Bluetooth и Wi-Fi
+~home_fix_replug_sub|Сначала вставь iPhone снова
+~home_fix_screen_bt_sub|Если телефон связан с ним
+~home_fix_repair_sub|Сначала спросит
+~home_fix_type_sub|Сейчас стоит %1$s
+~home_fix_light_picture|Картинка полегче
+~home_fix_picture_settings|Настройки картинки
+~home_fix_freeze_car_link|Остановить Car Link 2.0
+~home_fix_freezing_car_link|Останавливаю Car Link 2.0…
+~home_fix_steps|Показать шаги
+~home_fix_app_page|Страница программы
+~home_fix_app_page_sub|Если Android не спрашивает
+~home_server_steps|1. Нажми "Настройки Android Auto".\n2. Найди "Версия", нажми 10 раз и разреши режим разработчика.\n3. В меню ⋮ справа вверху нажми "Start head unit server".\n4. Вернись сюда, подключение начнётся само.
+~home_server_steps_stuck|1. Нажми "Настройки Android Auto".\n2. В меню ⋮ нажми "Stop head unit server", потом "Start head unit server".\n3. Вернись сюда, подключение начнётся само.
+~home_server_app_info|О программе
+~home_cable_why|Bluetooth здесь - отдельный модуль, программам он недоступен.
+~home_fix_charging|Зарядка слабее
+~home_error_decoder_body_light|Телефон подключился, но видео не пошло. Попробуй другие настройки картинки.
+~home_charging_body|Если разъём слабый, зарядка поменьше поможет CarPlay не отключаться.
+~message_direct_once|Wi-Fi Direct был только на этот раз. Обычный способ: %1$s.
+~message_direct_keep|Оставить его
+~message_direct_kept|Теперь всегда Wi-Fi Direct. Меняется в Настройки › Подключение.
+~message_light_picture|Включена лёгкая картинка. Меняется в Настройки › Экран.
+~message_stereo_car_link|Встроенная Car Link 2.0 снова включена и мешает Bluetooth. Останови её в Настройки › Подключение.
+~setup_title|Настройка
+~setup_skip_home|Пропустить
+~setup_close|Пропустить
+~setup_back|Назад
+~setup_continue|Дальше
+~setup_step_of|Шаг %1$d из %2$d
+~setup_chapter_device|Экран
+~setup_chapter_phone|Телефон
+~setup_chapter_connect|Подключение
+~setup_chapter_done|Готово
+~setup_welcome_eyebrow|ТЕЛЕФОН
+~setup_welcome_title|Твой телефон на этом экране
+~setup_welcome_body|iPhone откроет CarPlay, Android - Android Auto. Настроить нужно один раз, это пара минут.
+~setup_welcome_start|Начать
+~setup_welcome_time|Около 2 минут
+~setup_device_eyebrow|1 · ЭКРАН
+~setup_device_title|Где стоит этот экран?
+~setup_device_body|Выбери "Машина" и нажми "Дальше".
+~setup_device_car|Машина
+~setup_device_two_wheeler|Мотоцикл
+~setup_device_tablet|Планшет
+~setup_device_mobile|Телефон
+~setup_brand_label|МАРКА, МОЖНО НЕ ВЫБИРАТЬ
+~setup_brand_detected|Найдено: %1$s
+~setup_brand_skip|Без марки
+~setup_device_note|Потом можно изменить в настройках.
+~setup_device_note_two_wheeler|Настраивай на стоянке.
+~setup_phone_eyebrow|2 · ТЕЛЕФОН
+~setup_phone_title|Какой телефон подключаем?
+~setup_phone_title_mobile|Какой телефон подключаем к этому?
+~setup_phone_body|Если не уверен, вставь кабель, определю сам.
+~setup_phone_iphone_detail|Откроется CarPlay
+~setup_phone_android|Android
+~setup_phone_android_detail|Откроется Android Auto
+~setup_phone_not_sure|Не знаю
+~setup_connect_eyebrow|3 · ПОДКЛЮЧЕНИЕ
+~setup_allow_title|Разреши найти телефон
+~setup_allow_body|Android спросит несколько раз. Всё это нужно, чтобы найти и подключить телефон.
+~setup_allow_note|Про микрофон и уведомления спросит после первого подключения.
+~setup_allow|Разрешить
+~setup_allow_again|Разрешить ещё раз
+~setup_cable_instead|Лучше кабелем
+~setup_permission_allowed|Разрешено
+~setup_permission_allow|Разрешить
+~setup_perm_bluetooth_detail|Находит iPhone
+~setup_perm_bluetooth_detail_phone|Находит телефон
+~setup_perm_wifi|Устройства Wi-Fi рядом
+~setup_perm_wifi_detail|Создаёт связь по Wi-Fi
+~setup_perm_location|Местоположение
+~setup_perm_location_detail|Android требует его для Wi-Fi Direct
+~setup_perm_local_network|Локальная сеть
+~setup_perm_local_network_detail|Нужна для CarPlay без провода
+~setup_perm_local_network_detail_phone|Нужна для Android Auto без провода
+~setup_denied_bluetooth|Без Bluetooth телефон не найти.
+~setup_denied_wifi|Без этого нельзя создать связь по Wi-Fi.
+~setup_denied_location|Без местоположения Android не даёт Wi-Fi Direct.
+~setup_denied_local_network|Без локальной сети телефон не подключить.
+~setup_blocked_title|Пока нет доступа: %1$s
+~setup_blocked_body|Android больше не спросит. Открой настройки и разреши или вставь кабель.
+PL ~setup_blocked_card|%1$s: выключено
+~setup_blocked_open|Настройки Android
+~setup_perm_microphone|Микрофон
+~setup_perm_microphone_detail|Siri, Ассистент и звонки
+~setup_perm_notifications|Уведомления
+~setup_perm_notifications_detail|Показывают, что телефон подключён
+~setup_perm_battery|Работа в фоне
+~setup_perm_battery_detail|Связь не рвётся, когда экран погас
+~setup_perm_overlay|Поверх других программ
+~setup_perm_overlay_detail|Плавающая кнопка и запуск, когда телефон рядом
+~setup_perm_vpn|Разреши CarPlay по кабелю
+~setup_perm_vpn_detail|CarPlay идёт через внутреннее соединение. В интернет ничего не уходит. Android спросит один раз.
+~setup_not_now|Не сейчас
+~setup_vpn_note|Спрашиваю сейчас, потому что вставлен iPhone.
+~setup_pair_eyebrow|3 · ПОДКЛЮЧЕНИЕ
+~setup_pair_waiting_title_iphone|На iPhone открой Bluetooth и нажми %1$s
+~setup_pair_waiting_title|На телефоне открой Bluetooth и нажми %1$s
+~setup_pair_waiting_title_unnamed|На телефоне открой Bluetooth и нажми имя магнитолы
+~setup_pair_waiting_title_mobile|На телефоне открой Bluetooth и нажми имя этого телефона
+~setup_pair_waiting_body|Не закрывай этот экран. Если появится код, сравни его и нажми "Связать".
+~setup_pair_waiting_status_iphone|Жду iPhone
+~setup_pair_waiting_status|Жду телефон
+~setup_pair_none_status|Телефон пока не найден
+~setup_pair_none_body|Не закрывай этот экран. Проверь, что Bluetooth включён, а телефон разблокирован.
+~setup_pair_pairing_title|Связываю с %1$s…
+~setup_pair_pairing_title_unnamed|Связываю с телефоном…
+~setup_pair_pairing_body|Подтверди код на телефоне и здесь.
+~setup_pair_bt_off_title|Включи Bluetooth
+~setup_pair_bt_off_body|По нему телефон находит магнитолу.
+~setup_pair_bt_on|Включить Bluetooth
+~setup_pair_cable|Лучше кабелем
+~setup_pair_skip|Пропустить
+~setup_pair_other|Другой телефон
+~setup_pair_external_bt|Без провода здесь пока нельзя. Вставь кабель USB.
+~setup_pair_wireless|Лучше по Bluetooth
+~setup_pair_cable_title|Вставь телефон в эту магнитолу
+~setup_pair_cable_body|Вставь кабель в USB магнитолы и разблокируй телефон. Дальше запустится само.
+~setup_pair_cable_prompts|Android спросит один раз: поставь "Всегда". iPhone спросит, доверять ли этому экрану: согласись.
+~setup_pair_cable_waiting|Жду телефон на кабеле…
+~setup_pair_name_label|Имя магнитолы в Bluetooth
+~setup_pair_name_unknown|Включи Bluetooth, чтобы увидеть
+~setup_pair_visible|Видна телефонам
+~setup_pair_not_visible|Новые телефоны пока не видят
+~setup_pair_make_visible|Сделать видимой
+~setup_pair_known|Уже связаны
+~setup_pair_connect_known|Подключить %1$s
+~setup_pair_found_iphone|Нашёл iPhone → CarPlay
+~setup_pair_found_android|Нашёл Android → Android Auto
+~setup_pair_found|Телефон найден
+~setup_pair_kind_title|%1$s связан
+~setup_pair_kind_body|Это iPhone или Android?
+~setup_other_eyebrow|СНАЧАЛА
+~setup_other_app_title|Сначала выключи %1$s
+~setup_other_app_body|%1$s забирает телефон первым. В её настройках нажми "Отключить" или "Остановить" и вернись.
+~setup_other_app_card|%1$s включена. Две такие программы мешают друг другу.
+~setup_other_app_action|Открыть настройки %1$s
+~setup_other_app_anyway|Всё равно дальше
+~setup_other_app_zlink_body|%1$s забирает USB, когда вставлен телефон. Останови её здесь, включить можно в настройках.
+~setup_other_app_pause|Остановить %1$s
+~setup_pair_accept_iphone|Согласись на CarPlay на iPhone
+~setup_pair_accept_iphone_body|Держи %1$s разблокированным. Первый раз может занять до 30 секунд.
+~setup_pair_accept_android|Согласись на Android Auto на телефоне
+~setup_pair_accept_android_body|Держи %1$s разблокированным. Первый раз может занять до 30 секунд.
+~setup_row_paired|Связан
+~setup_row_link|Связь
+~setup_row_link_wireless|Без провода
+~setup_row_link_cable|Кабель USB
+~setup_row_now|Сейчас
+~setup_row_next|Дальше
+~setup_row_picture|Первая картинка
+~setup_row_picture_detail|%1$s запустится сам
+~setup_pair_failed_title|Не подключилось
+~setup_pair_failed_body|Телефон не ответил. Разблокируй его и попробуй снова.
+~setup_pair_connected_title|%1$s подключён
+~setup_pair_connected_body|%1$s работает. В следующий раз запустится сам.
+~setup_done_eyebrow|4 · ГОТОВО
+~setup_done_title|%1$s подключён
+~setup_done_body|%1$s на этом экране. В следующий раз подключится сам.
+~setup_done_label|ОСТАЛОСЬ, КОГДА БУДЕТ УДОБНО
+~setup_done_open|Открыть %1$s
+~setup_done_action|Готово
+~setup_size_title|Размер
+~setup_size_body|Если картинка слишком мелкая или крупная, поменяй здесь.
+~setup_size_both|Меняет размер в %1$s и %2$s.
+~setup_size_engine_only|Меняет размер в %1$s. У %2$s свой, в настройках.
+~setup_finish_eyebrow|ЗАВЕРШИТЬ
+~setup_finish_title|Завершить настройку
+~setup_finish_body|Можно и позже, но так будет удобнее. По одному нажатию.
+~setup_finish_card|Завершить настройку (%1$d)
+~setup_finish_card_detail|Разрешить то, что пропустил
+~switcher_bubble|Управление
+~switcher_switch_body|%1$s остановится. %2$s запустится на %3$s.
+~switcher_disconnect_title|Отключить %1$s?
+~switcher_disconnect_body|Маршрут и музыка остановятся. Автоподключение встанет на паузу на 10 минут.
+PL ~switcher_phones|%1$d тел.
+~switcher_picture_size|Размер картинки
+~switcher_stereo_apps|Мой экран
+~switcher_stereo_apps_value|Главный
+~switcher_open|Открыть
+~switcher_open_carlink|Открыть
+~switcher_reconnecting|Подключаю снова
+~switcher_step_of|Шаг %1$d из %2$d
+~switcher_picture_stopped|Картинка остановилась
+~switcher_smaller|Меньше
+~switcher_larger|Больше
+~switcher_size_hint|Меняется сразу. Телефон рисует %1$s крупнее или мельче.
+~switcher_size_pending|Сохранено. Размер изменится при следующем подключении.
+~switcher_size_reconnect|Подключить снова с новым размером
+~switcher_size_upright|Вертикально Android Auto доходит до %1$s
+~switcher_back|Назад
+~switcher_plugged_in|Телефон вставлен
+~switcher_prompt_body|%1$s · %2$s. %3$s остановится.
+~switcher_not_now|Не сейчас
+~switcher_phone_fallback|новый телефон
+~switcher_dimmer|Затемнение
+~switcher_dimmer_off|Выкл.
+diplay|Телефон
+back_to_diplay|Назад
+could_not_start_carplay_return_to_diplay_and_check_app_per|CarPlay не запустился. Вернись назад и проверь разрешения.
+allow_nearby_devices_for_diplay_in_the_head_unit_s_app_per|Разреши программе "Телефон" доступ к устройствам рядом.
+allow_precise_location_for_diplay_in_the_head_unit_s_app_p|Разреши программе "Телефон" точное местоположение.
+open_diplay_settings_hint|В CarPlay проведи вниз %1$d пальцами, чтобы открыть меню.
+carplay_settings|Меню CarPlay
+side_panel_full_screen|На весь экран
+setup_error_auth|В этой сборке нет файлов для CarPlay.
+cluster_waiting_for_map|Жду карту CarPlay
+wheel_key_service_label|Кнопки руля для телефона
+exit_dialog_stop|Отключить
+exit_dialog_background|Свернуть
+gesture_hint|Проведи двумя пальцами от левого края, чтобы открыть меню.
+notification_service_running|Android Auto готов
+android_auto_starting|Запускаю Android Auto…
+connection_interrupted|Связь прервалась
+connection_interrupted_detail|Пробую снова…
+exit_dialog_pip|Картинка в картинке
+shortcut_disconnect_title|Отключить
+renderer_confirm_question|Видишь экран Android Auto?
+renderer_confirm_yes|Да
+renderer_confirm_switch|Сменить способ показа
+boot_loop_paused_title|Запуск без провода на паузе
+notification_projection_active|Android Auto на экране
+exit|Выход
+media_session_aa_status_placeholder|Подключено
+~engine_open_carlink|Открыть "Телефон"
+~core_usb_always_hint|В окне USB поставь "Всегда", и iPhone будет подключаться без вопросов.
+~core_ipad_no_carplay|iPad и iPod не умеют CarPlay. Нужен iPhone.
+~core_wifi_direct_restarted|Магнитола перезагрузилась от Wi-Fi Direct. Если повторится, используй точку доступа.
+~core_phone_android|Телефон Android
+~core_phone_of_maker|Телефон %1$s
+~core_last_used|последний

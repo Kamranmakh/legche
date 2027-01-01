@@ -1,0 +1,735 @@
+~settings_title|Настройки
+~settings_about|О программе
+~settings_cat_connection|Подключение
+~settings_cat_display|Экран
+~settings_cat_sound|Звук и голос
+~settings_cat_navigation|Навигация
+~settings_cat_car|Машина
+~settings_cat_general|Общие
+~settings_cat_connection_summary|Автозапуск, Wi-Fi, точка доступа
+~settings_cat_display_summary|Картинка, размер, день и ночь
+~settings_cat_sound_summary|Где играют музыка и звонки
+~settings_cat_navigation_summary|Место машины и подсказки
+~settings_cat_car_summary|Сторона руля и управление
+~settings_cat_general_summary|Вид, помощь, версия
+~settings_custom|Своё (в дополнительных)
+~settings_custom_detail|Точные значения: Экран › Чёткость и видео.
+~settings_applies_next|Сработает при следующем подключении
+~settings_loading|Загружаю…
+~settings_not_set|Не задано
+~settings_done|Готово
+~settings_group_start|Запуск
+~settings_auto_bluetooth|Подключать автоматически
+~settings_auto_bluetooth_detail|Знакомые телефоны подключаются сами, когда рядом
+~settings_auto_usb|Подключать по USB автоматически
+~settings_auto_usb_detail|Сразу, как вставлен кабель
+~settings_start_boot|Запускать вместе с машиной
+~settings_start_boot_detail|Открывать "Телефон", когда магнитола включается
+~settings_turn_bluetooth_on|Включать Bluetooth
+~settings_turn_bluetooth_on_detail|Если магнитола включается с выключенным Bluetooth
+~settings_paused_title|Автоподключение на паузе
+~settings_paused_body|Ты отключил телефон, поэтому сам он не подключится, пока не нажмёшь.
+~settings_resume|Продолжить
+~settings_group_wireless|Без провода
+~settings_root|Режим root
+~settings_root_detail|Только для магнитол с root-доступом
+~settings_root_unavailable|Root-доступа нет, режим остаётся выключенным.
+~settings_auto_hotspot|Включать точку доступа
+~settings_auto_hotspot_detail|Если она нужна для подключения и выключена, программа включит её сама
+~settings_auto_hotspot_permission|Разрешить менять системные настройки
+~settings_auto_hotspot_permission_detail|Без этого точку доступа не включить
+~settings_overrides_picture|Картинка станет "Своё".
+~settings_overrides_size|Размер станет "Своё".
+~settings_external_bt|Через модуль Bluetooth магнитолы
+~settings_external_bt_detail|Bluetooth здесь - отдельный модуль, подключение идёт через него. Выключи, если без провода работает плохо. Кабель будет работать.
+~settings_use_stereo_bt|Всегда Bluetooth магнитолы
+~settings_use_stereo_bt_detail|Даже если телефон связан и с этим экраном. Выключено: программа решает сама.
+~settings_external_bt_overridden|Сейчас выбран Bluetooth этого экрана, поэтому не действует. Меняется на главной, кнопка Bluetooth.
+~settings_external_bt_fyt_note|Сначала выключи встроенную программу Car Link в настройках Android.
+~settings_method|Как подключаться
+~settings_method_auto|Само
+~settings_method_same_wifi|Один Wi-Fi
+~settings_method_hotspot|Точка доступа
+~settings_method_auto_detail|Wi-Fi Direct или точка доступа, если её данные сохранены
+~settings_method_same_wifi_detail|Телефон и магнитола в одной сети. Самый быстрый способ. Один раз нужен пароль.
+~settings_method_hotspot_detail|Телефон входит в Wi-Fi магнитолы. Работает с любым телефоном.
+~settings_method_direct_detail|Прямая связь телефона и магнитолы. Сеть не нужна.
+~settings_method_server|Сервер Android Auto
+~settings_method_server_detail|Запасной способ для Android: магнитола входит в точку доступа телефона.
+~settings_method_sheet_body|Связь начинается по Bluetooth, картинка и звук идут по Wi-Fi.
+~settings_hotspot|Точка доступа магнитолы
+~settings_hotspot_detail|Её имя и пароль
+~settings_hotspot_sheet_body|Программа сама читает их и передаёт телефону. Если изменить здесь, изменится и в магнитоле, где это разрешено.
+~settings_hotspot_read|Прочитать из магнитолы
+~settings_hotspot_reading|Читаю…
+~settings_hotspot_unreadable|Прочитать не получилось. Впиши имя и пароль точно как в настройках точки доступа.
+~settings_hotspot_applied|Точка доступа теперь с этим именем и паролем
+~settings_hotspot_not_applied|Сохранено здесь. В самой магнитоле поставь такие же имя и пароль.
+~settings_same_wifi|Общая сеть Wi-Fi
+~settings_same_wifi_detail|Сеть, в которой и магнитола, и телефон
+~settings_same_wifi_wired|По проводной сети
+~settings_same_wifi_wired_detail|Только CarPlay. Магнитола подключена к роутеру кабелем.
+~settings_same_wifi_sheet_body|Магнитола уже должна быть в этой сети. Телефону скажем по Bluetooth.
+~settings_wifi_connected_now|Подключено сейчас
+~settings_wifi_saved|Сохранённые
+~settings_wifi_add|Добавить сеть
+~settings_wifi_name|Имя сети
+~settings_wifi_password|Пароль
+~settings_wifi_name_error|Имя до 32 знаков
+~settings_wifi_password_error|От 8 до 63 знаков или пусто, если сеть без пароля
+~settings_wifi_show|Показать
+~settings_wifi_hide|Скрыть
+~settings_wifi_save|Сохранить
+~settings_wifi_forget|Забыть
+~settings_wifi_use_current|Взять "%1$s"
+~settings_group_phones|Телефоны и разрешения
+~settings_bluetooth|Добавить телефон
+~settings_pair_detail|По шагам, с телефоном в руке
+~settings_bluetooth_screen|Настройки Bluetooth
+~settings_bluetooth_detail|Открыть настройки Bluetooth
+~settings_permissions|Разрешения
+~settings_permissions_detail|Что разрешено программе
+~settings_group_projection|CarPlay и Android Auto
+~settings_picture|Картинка
+~settings_picture_detail|Чёткость и плавность
+~settings_picture_auto|Сама
+~settings_picture_best|Лучшая
+~settings_picture_balanced|Средняя
+~settings_picture_light|Лёгкая
+~settings_picture_auto_detail|Подходит для этой магнитолы
+~settings_picture_best_detail|Самая чёткая, 60 кадров. Нужна быстрая магнитола.
+~settings_picture_balanced_detail|Чёткая, 30 кадров. Бережёт магнитолу.
+~settings_picture_light_detail|Проще картинка, меньше нагрузка.
+~settings_carplay_size|Размер CarPlay
+~settings_carplay_size_detail|Размер иконок и текста в CarPlay
+~settings_android_auto_size|Размер Android Auto
+~settings_android_auto_size_detail|Размер иконок и текста в Android Auto
+~settings_size_small|Мелкий
+~settings_size_medium|Средний
+~settings_size_large|Крупный
+~settings_size_default|Обычный
+~settings_size_extra_large|Очень крупный
+~settings_size_small_detail|Больше помещается
+~settings_size_medium_detail|Советуем
+~settings_size_large_detail|Легче читать и нажимать
+~settings_size_extra_large_detail|Если экран далеко от водителя
+~settings_daynight|День и ночь
+~settings_daynight_auto|Само
+~settings_daynight_auto_short|Само
+~settings_daynight_system|Как в системе
+~settings_daynight_day|День
+~settings_daynight_night|Ночь
+~settings_daynight_schedule|По времени
+~settings_daynight_auto_detail|По фарам и закату
+~settings_daynight_system_detail|Как тёмная тема магнитолы
+~settings_daynight_day_detail|Всегда светло
+~settings_daynight_night_detail|Всегда темно
+~settings_daynight_schedule_detail|Темно между двумя временами
+~settings_night_start|Ночь с
+~settings_night_end|Ночь до
+~settings_time_earlier|На 15 мин раньше
+~settings_time_later|На 15 мин позже
+~settings_group_sound|Звук
+~settings_sound|Звук идёт
+~settings_sound_carlink|Через "Телефон"
+~settings_sound_bluetooth|Через Bluetooth машины
+~settings_sound_carlink_detail|Весь звук играет магнитола. Советуем.
+~settings_sound_bluetooth_detail|Музыка идёт через Bluetooth машины.
+~settings_audio_delay|Задержка звука CarPlay
+~settings_audio_delay_low|Малая
+~settings_audio_delay_normal|Обычная
+~settings_audio_delay_high|Большая
+~settings_audio_delay_very_high|Очень большая
+~settings_audio_delay_low_detail|Звук ближе к картинке. Если музыка заикается, верни "Обычная".
+~settings_audio_delay_normal_detail|Около 0,3 секунды. Советуем.
+~settings_audio_delay_high_detail|Музыка ровнее при слабой связи: до 1 секунды.
+~settings_audio_delay_very_high_detail|Если Wi-Fi часто замирает: до 3 секунд.
+~settings_group_levels|Громкость
+~settings_level_media|Музыка
+~settings_level_media_detail|Музыка и подкасты
+~settings_level_navigation|Навигация
+~settings_level_navigation_detail|Подсказки и голосовой помощник
+~settings_level_calls|Звонки
+~settings_level_calls_detail|Звонки CarPlay. В Android Auto они идут через Bluetooth.
+~settings_level_sheet_body|Громче или тише, чем присылает телефон.
+~settings_level_normal|Обычно
+~settings_call_stream|Звук звонка как
+~settings_call_stream_detail|Как магнитола играет звонки CarPlay
+~settings_call_stream_phone|Звонок
+~settings_call_stream_media|Музыка
+~settings_call_stream_media_detail|Если звонки слишком тихие или их не слышно
+~settings_resume_music|Продолжать музыку
+~settings_resume_music_detail|Если музыка играла до обрыва, включится снова
+~settings_aa_back|"Назад" работает внутри Android Auto
+~settings_aa_back_detail|Выключено: "Назад" открывает меню выхода
+~settings_duck_directions|Тише музыку на подсказках
+~settings_duck_directions_detail|Музыка CarPlay стихает, пока говорит навигатор
+~settings_mic_gain|Громкость микрофона
+~settings_mic_gain_detail|Как громко тебя слышно
+~settings_mic_gain_sheet_body|Прибавь, если тебя плохо слышно. Убавь, если голос хрипит.
+~settings_group_location|Место
+~settings_location|Передавать место машины
+~settings_location_detail|Телефон берёт спутники магнитолы, маршрут точнее
+~settings_group_battery|Заряд
+~settings_group_car|Твоя машина
+~settings_driving_side|Руль
+~settings_driving_side_detail|Кнопки будут ближе к водителю
+~settings_drive_left|Слева
+~settings_drive_right|Справа
+~settings_appearance|Вид
+~settings_appearance_detail|Цвета этих экранов
+~settings_appearance_follow|Как машина
+~settings_appearance_dark|Чёрный
+~settings_appearance_light|Светлый
+~settings_layout|Тип экрана
+~settings_layout_auto|Само
+~settings_layout_car|Магнитола
+~settings_layout_handheld|Телефон или планшет
+~settings_layout_auto_detail|Определяется само. Выбери вручную, если по краям CarPlay чёрные полосы.
+~settings_layout_car_detail|Экран в машине, крупные кнопки
+~settings_layout_handheld_detail|Обычные размеры, картинка поворачивается
+~settings_rendering|Эффекты
+~settings_rendering_detail|Анимация этих экранов
+~settings_rendering_auto|Само
+~settings_rendering_full|Полные
+~settings_rendering_lite|Лёгкие
+~settings_rendering_auto_value|Само · %1$s
+~settings_rendering_auto_detail_lite|Здесь лёгкие, чтобы не нагружать магнитолу
+~settings_rendering_auto_detail_full|Здесь полные
+~settings_carlink_size|Размер текста
+~settings_carlink_size_detail|Размер этих экранов
+~settings_group_help|Помощь
+~settings_diagnostics|Проверка
+PL ~settings_lab_taps|Ещё %1$d раз
+~settings_lab_toggle|Показать опыты
+~settings_lab_toggle_detail|Пробные настройки в конце дополнительных
+~settings_advanced|Дополнительно
+~settings_lab_detail|Пробные настройки. Если связь сломалась, сначала выключи их.
+~settings_floating_switcher|Плавающая кнопка
+~settings_floating_switcher_detail|Поверх CarPlay и Android Auto: сменить телефон, размер, отключить
+~settings_floating_switcher_permission|Разрешить показ поверх программ
+~settings_floating_switcher_permission_detail|Без этого кнопка не появится
+~settings_car_brand|Марка машины
+~settings_car_brand_detail|Ни на что не влияет
+~settings_car_brand_sheet_body|CarPlay и Android Auto работают одинаково в любой машине.
+~settings_car_generic|Любая
+~settings_car_detected|Найдено: %1$s
+~settings_car_not_chosen|Любая
+~settings_car_other|Другая
+~settings_car_popular|Частые
+~settings_car_luxury|Премиум
+~settings_car_motorcycles|Мотоциклы
+~settings_car_explain_other|CarPlay и Android Auto работают одинаково в любой машине.
+~wheel_keys|Кнопки на руле
+~wheel_keys_detail|Голос, звонки и музыка кнопками руля
+PL ~wheel_keys_value|Настроено: %1$d
+~wheel_keys_sheet_body|Нажми "Выучить", потом кнопку на руле. Некоторые кнопки магнитола оставляет себе, их выучить нельзя.
+~wheel_action_voice|Голосовой помощник
+~wheel_action_voice_detail|Siri или Ассистент
+~wheel_action_answer|Ответить
+~wheel_action_hang_up|Сбросить
+~wheel_action_play_pause|Играть / Пауза
+~wheel_action_next|Дальше
+~wheel_action_previous|Назад по трекам
+~wheel_action_left|Влево
+~wheel_action_left_detail|Двигает выделение
+~wheel_action_right|Вправо
+~wheel_action_right_detail|Двигает выделение
+~wheel_action_up|Вверх
+~wheel_action_down|Вниз
+~wheel_action_select|Выбрать
+~wheel_action_back|Назад
+~wheel_action_back_detail|Кнопка уйдёт телефону, а не этой программе
+~wheel_action_home|Домой
+~wheel_action_carlink|Управление
+~wheel_action_carlink_detail|Открывает и закрывает панель поверх CarPlay и Android Auto
+~wheel_action_home_detail|Главный экран CarPlay или Android Auto
+~wheel_key_unnamed|Кнопка %1$d
+~wheel_key_learn|Выучить
+~wheel_ignore|Не замечать кнопку
+~wheel_ignore_detail|Если магнитола сама реагирует на кнопку: выучи её здесь, и в CarPlay она ничего не сделает
+~wheel_key_reset|Сбросить все
+~wheel_key_waiting|Нажми кнопку на руле…
+~wheel_key_waiting_for|Для: %1$s
+PL ~wheel_key_seconds|Жду %1$d с
+~wheel_key_waiting_note|Громкость и "Домой" использовать нельзя.
+~wheel_key_timed_out|Кнопка не пришла. Возможно, магнитола держит её себе.
+~wheel_key_cancel|Отмена
+~settings_setup_again|Настроить заново
+~settings_setup_again_detail|Разрешения и телефон, по шагам
+~settings_aa_on_screen|Android Auto на самой магнитоле
+~settings_aa_on_screen_detail|Без телефона, пробная функция
+~backup_action|Сохранить настройки
+~backup_detail|В файл, чтобы вернуть потом
+~restore_action|Вернуть настройки
+~restore_detail|Из сохранённого файла
+~backup_passwords_title|Сохранить и пароли Wi-Fi?
+~backup_passwords_body|Кто откроет файл, сможет их прочитать.
+~backup_without_passwords|Без паролей
+~backup_with_passwords|С паролями
+~backup_done|Сохранено
+~backup_failed|Не сохранилось
+~restore_title|Вернуть настройки?
+PL ~restore_body|Заменятся настройки из файла: %1$d. Телефоны останутся.
+PL ~restore_body_dated|Заменятся настройки из файла: %1$d, от %2$s. Телефоны останутся.
+~restore_passwords_kept|Паролей Wi-Fi в файле нет, сохранённые останутся.
+~restore_confirm|Вернуть
+~restore_done|Настройки вернулись
+~restore_error_title|Этот файл не подходит
+~restore_error_body|Это не файл настроек или он изменён (%1$s). Ничего не поменялось.
+~restore_problem_not_json|другой формат
+~restore_problem_not_carlink|не файл настроек
+~restore_problem_newer|версия %1$s новее этой
+~restore_problem_section|ошибка в %1$s
+~restore_problem_large|слишком большой
+~restore_error_ok|Понятно
+~settings_applies_now|Действует сразу
+~settings_advanced_intro|Для опытных. Сработает при следующем подключении, если не написано "Действует сразу".
+~settings_advanced_connection|Канал Wi-Fi, зарядка iPhone, точка доступа
+~settings_advanced_sound|Задержка, звонки, потоки, микрофон
+~settings_advanced_car|Жест меню, крутилка, кнопки
+~settings_advanced_general|Журнал и счётчик кадров
+~settings_experimental|Пробное
+~settings_board_mfi|Чип CarPlay этой магнитолы
+~settings_board_mfi_off|Для магнитол с чипом Apple на плате. Обычно не нужно.
+~settings_board_mfi_searching|Ищу чип…
+~settings_board_mfi_not_found|Чипа нет, это нормально.
+~settings_board_mfi_no_access|К чипу нет доступа, это нормально.
+~settings_board_mfi_found|Чип найден: %1$s.
+~settings_group_this_stereo|Эта магнитола
+~settings_picture_more|Чёткость и видео
+~settings_picture_more_detail|Чёткость, кадры, ширина для CarPlay и Android Auto
+~settings_group_other_apps|Другие такие программы
+~settings_other_apps_title|Выключить %1$s
+~settings_pause_zlink|Остановить zLink магнитолы
+~settings_pause_zlink_detail|zLink забирает USB, и CarPlay по кабелю обрывается.
+~settings_act_as_zlink|Вести себя как zLink
+~settings_act_as_zlink_detail|Пока работает CarPlay, окно звонка магнитолы не мешает.
+~settings_other_apps_detail|Она забирает телефон первой. В её настройках нажми "Отключить" или "Остановить".
+~settings_stereo_car_link|Остановить встроенную Car Link 2.0
+~settings_stereo_car_link_detail|Она занимает Bluetooth магнитолы и мешает подключаться без провода. Включить обратно можно здесь же.
+~stereo_car_link_restart_title|Перезагрузи магнитолу
+~stereo_car_link_restart|Car Link 2.0 остановлена, но работает до перезагрузки.
+~stereo_car_link_approve_title|Разреши отладку
+~stereo_car_link_approve_retry|Если магнитола спросит про отладку по USB, выбери "Всегда разрешать" и попробуй снова.
+~stereo_car_link_by_hand_title|Отсюда изменить нельзя
+~stereo_car_link_by_hand_off|Открой страницу программы и нажми "Отключить" или "Остановить".\n\nС компьютера:\n%1$s
+~stereo_car_link_need_debugging|Открой страницу программы и нажми "Отключить" или "Остановить".\n\nС компьютера:\n%1$s
+~stereo_car_link_by_hand_on|Открой страницу программы и нажми "Включить".\n\nС компьютера:\n%1$s
+~stereo_car_link_open|Страница программы
+~settings_daynight_projection|CarPlay и Android Auto
+~settings_appearance_carlink|Эти экраны
+~settings_group_size|Размер
+~settings_sound_bluetooth_short|Bluetooth машины
+~settings_levels|Громкость по отдельности
+~settings_levels_detail|Музыка, подсказки и звонки
+PL ~settings_levels_changed|Изменено: %1$d
+~settings_level_quieter|Тише
+~settings_level_louder|Громче
+~settings_backup_restore|Сохранить и вернуть
+~settings_backup_restore_detail|Настройки в файл или из файла
+~settings_language|Язык
+~settings_language_detail|Язык этих экранов. В CarPlay и Android Auto - как на телефоне.
+~settings_language_system|Как в системе
+~engine_cp_scale|Чёткость
+~engine_cp_scale_detail|Больше - чётче, но тяжелее для магнитолы.
+~engine_cp_fps|Кадры
+~engine_cp_fps_detail|60 - плавнее, 30 - легче.
+~engine_cp_width|Ширина экрана для iPhone
+~engine_cp_width_detail|Чем шире, тем мельче иконки CarPlay.
+~engine_cp_dock|Где ряд программ
+~engine_cp_dock_detail|С какой стороны CarPlay показывает ряд программ.
+~engine_cp_hide_top|Убрать верхнюю строку
+~engine_cp_hide_top_detail|CarPlay на весь экран.
+~engine_cp_hide_bottom|Убрать нижнюю строку
+~engine_cp_hide_bottom_detail|CarPlay на весь экран.
+~engine_cp_hevc|Сжатое видео (HEVC)
+~engine_cp_hevc_detail|Чётче при том же Wi-Fi, если магнитола умеет.
+~engine_cp_adapt_pip|Подстраивать под половину экрана
+~engine_cp_adapt_pip_detail|Включено: CarPlay перерисуется. Выключено: просто уменьшится.
+~engine_cp_launcher_card|CarPlay в карточке главного экрана
+~engine_cp_launcher_card_detail|Пробная функция.
+~engine_cp_direct_output|Прямой вывод видео
+~engine_cp_direct_output_detail|Легче для слабой магнитолы. Попробуй, если CarPlay тормозит или экран чёрный.
+~engine_cp_avc_sw|Видео на процессоре
+~engine_cp_avc_sw_detail|Если CarPlay остаётся чёрным. Может быть медленнее.
+~engine_cp_avc_sw_automatic|Включилось само: видеочип не показал картинку. Выключи, чтобы попробовать чип снова.
+~engine_cp_hevc_sw|HEVC на процессоре
+~engine_cp_hevc_sw_detail|Вместо видеочипа.
+~engine_cp_smooth|Плавное видео (проба)
+~engine_cp_smooth_detail|Карта движется ровнее, но нажатия чуть позже.
+~engine_cp_media_stream|Канал музыки
+~engine_cp_media_stream_detail|Если музыка CarPlay слишком тихая.
+~engine_cp_nav_stream|Канал подсказок
+~engine_cp_nav_stream_detail|Если подсказки CarPlay тихие или не слышны.
+~engine_cp_focus|Забирать звук
+~engine_cp_focus_detail|Звук магнитолы на паузе, пока играет CarPlay.
+~engine_cp_yield|Тише на сигналах машины
+~engine_cp_yield_detail|CarPlay замолкает, пока машина пищит или говорит.
+~engine_cp_buffered_music|Музыка с запасом
+~engine_cp_buffered_music_detail|iPhone присылает музыку заранее, играет ровнее.
+~engine_cp_clear_prompts|Чёткий голос по USB
+~engine_cp_clear_prompts_detail|Подсказки и Siri звучат лучше. Выключи, если подсказки пропали.
+~engine_cp_music_link_drop|Отключать музыку Bluetooth
+~engine_cp_music_link_drop_detail|Если музыка CarPlay сама встаёт на паузу или играет не там. Звонки остаются.
+~engine_cp_music_link_keep_off|Не включать её обратно
+~engine_cp_music_link_keep_off_detail|Музыка Bluetooth останется отключённой и после CarPlay.
+~engine_cp_echo|Убирать эхо
+~engine_cp_echo_detail|Собеседник слышит меньше эха.
+~engine_cp_voice|Чище голос
+~engine_cp_voice_detail|Меньше шума дороги в разговоре.
+~engine_cp_call_rate|Звонки как в телефоне
+~engine_cp_call_rate_detail|По USB. Попробуй, если голос прерывается. Выключи, если звонок без звука.
+~engine_cp_p2p_channel|Канал Wi-Fi Direct
+~engine_cp_p2p_channel_detail|Если CarPlay без провода обрывается, поставь постоянный канал.
+~engine_cp_usb_charging|Зарядка iPhone по USB
+~engine_cp_usb_charging_detail|Поставь меньше, если CarPlay по кабелю обрывается.
+~engine_cp_fingers|Жест для меню
+~engine_cp_fingers_detail|Сколькими пальцами провести вниз, чтобы открыть меню CarPlay.
+~engine_cp_debug|Подробный журнал CarPlay
+~engine_cp_debug_detail|Для поиска неполадок.
+~engine_aa_resolution|Чёткость
+~engine_aa_resolution_detail|Больше - чётче, но тяжелее.
+~engine_aa_fps|Кадры
+~engine_aa_fps_detail|60 - плавнее, 30 - легче.
+~engine_aa_dpi|Размер элементов (DPI)
+~engine_aa_dpi_detail|Больше - крупнее кнопки. 100 - широкий вид, музыка рядом с картой.
+~engine_aa_codec|Сжатие видео
+~engine_aa_codec_detail|H.265 чётче, если магнитола умеет.
+~engine_aa_screen_mode|На весь экран
+~engine_aa_screen_mode_detail|Что делать со строками магнитолы.
+~engine_aa_sw_decode|Видео на процессоре
+~engine_aa_sw_decode_detail|Если картинка чёрная или сломана.
+~engine_aa_view_mode|Способ показа
+~engine_aa_view_mode_detail|Как картинка рисуется на экране.
+~engine_aa_sw_decoder|Чем разбирать видео
+~engine_aa_sw_decoder_detail|Для видео на процессоре.
+~engine_aa_sink|Звук Android Auto здесь
+~engine_aa_sink_detail|Выключено: весь звук остаётся на телефоне.
+~engine_aa_separate|Отдельные каналы звука
+~engine_aa_separate_detail|Музыка, подсказки и помощник по разным каналам.
+~engine_aa_static_focus|Всегда отдавать звук телефону
+~engine_aa_static_focus_detail|Если музыка сама встаёт на паузу.
+~engine_aa_playback_focus|Ставить другой звук на паузу
+~engine_aa_playback_focus_detail|Звук магнитолы на паузе, пока играет Android Auto.
+~engine_aa_audio_buffer|Запас звука
+~engine_aa_audio_buffer_detail|Меньше - меньше задержка, больше - без заиканий.
+~engine_aa_audio_queue|Очередь звука
+~engine_aa_audio_queue_detail|Короче - музыка ближе к картинке.
+~engine_aa_mic_source|Микрофон
+~engine_aa_mic_source_detail|Через какой слушает Android Auto.
+~engine_aa_mic_aec|Убирать эхо микрофона
+~engine_aa_mic_aec_detail|Средствами магнитолы.
+~engine_aa_mic_ns|Убирать шум микрофона
+~engine_aa_mic_ns_detail|Меньше шума дороги.
+~engine_aa_mic_agc|Ровная громкость голоса
+~engine_aa_mic_agc_detail|Магнитола выравнивает громкость.
+~engine_aa_aac|Звук AAC
+~engine_aa_aac_detail|Сжатый звук вместо обычного.
+~engine_aa_rotary|Крутилка
+~engine_aa_rotary_detail|Сказать Android Auto, что в машине есть крутилка.
+~engine_aa_media_keys|Кнопки музыки в Android Auto
+~engine_aa_media_keys_detail|Кнопки руля управляют Android Auto.
+~engine_aa_version_exchange|Новый способ связи
+~engine_aa_version_exchange_detail|Его ждут некоторые новые телефоны.
+~engine_aa_p2p_24|Wi-Fi Direct на 2,4 ГГц
+~engine_aa_p2p_24_detail|Если на 5 ГГц связь плохая.
+~engine_aa_quick_reconnect|Быстро подключать снова
+~engine_aa_quick_reconnect_detail|После обрыва Wi-Fi сразу предложить сеть ещё раз.
+~engine_aa_fps_counter|Счётчик кадров
+~engine_aa_fps_counter_detail|Показывать поверх Android Auto.
+~engine_aa_low_latency|Меньше задержка видео
+~engine_aa_low_latency_detail|Особый режим видеочипа.
+~engine_option_fps|%1$d кадров
+~engine_option_mm_largest|%1$d мм (крупнее всего)
+~engine_option_mm_smallest|%1$d мм (мельче всего)
+~engine_option_automatic|Само
+~engine_option_media|Музыка
+~engine_option_alarm|Будильник
+~engine_option_notification|Уведомления
+~engine_option_system|Система
+~engine_option_accessibility|Специальный
+~engine_option_driver_side|Сторона водителя
+~engine_option_bottom|Снизу
+~engine_option_automatic_5_ghz|Само, 5 ГГц
+~engine_option_automatic_2_4_ghz|Само, 2,4 ГГц
+~engine_option_channel_36|Канал 36
+~engine_option_channel_149|Канал 149
+~engine_option_channel_1|Канал 1
+~engine_option_channel_6|Канал 6
+~engine_option_channel_11|Канал 11
+~engine_option_normal|Обычно
+~engine_option_reduced_1_5_a|Меньше (1,5 А)
+~engine_option_low_0_5_a|Слабо (0,5 А)
+~engine_option_two_fingers|Двумя пальцами
+~engine_option_three_fingers|Тремя пальцами
+~engine_option_four_fingers|Четырьмя пальцами
+~engine_option_100_widescreen_layout|100 (широкий вид)
+~engine_option_full_screen|На весь экран
+~engine_option_full_screen_avoid_the_notch|На весь экран без выреза
+~engine_option_keep_the_status_bar|Оставить верхнюю строку
+~engine_option_keep_both_bars|Оставить обе строки
+~engine_option_own|Магнитолы
+~engine_option_built_in_ffmpeg|Встроенный FFmpeg
+~engine_option_always|Всегда
+~engine_option_never|Никогда
+~engine_option_1x_shortest_delay|1× (меньше всего задержка)
+~engine_option_8x_default_steadiest|8× (обычно, ровнее всего)
+~engine_option_10_chunks_shortest_delay|10 (меньше всего задержка)
+~engine_option_20_chunks|20
+~engine_option_50_chunks_default|50 (обычно)
+~engine_option_unlimited|Без предела
+~engine_option_raw_microphone|Без обработки
+~engine_option_voice_recognition|Для команд
+~engine_option_voice_communication|Для разговора
+~engine_option_bluetooth_headset|Гарнитура Bluetooth
+~engine_option_unless_bluetooth_audio_is_on|Кроме звука Bluetooth
+~diag_title|Проверка
+~diag_live_session|Сейчас
+~diag_checks|Что проверено
+~diag_idle_title|Телефон не подключён
+~diag_idle_body|Подробности появятся, когда телефон подключается.
+~diag_phone_unnamed|Телефон
+~diag_stage_idle|Не подключён
+~diag_stage_waiting|Жду телефон
+~diag_stage_connecting|Подключаю
+~diag_stage_connected|Подключён
+~diag_stage_failed|Не подключилось
+~diag_tile_engine|Что работает
+~diag_tile_transport|Связь
+~diag_tile_step|Шаг
+~diag_tile_connected_for|Подключён уже
+~diag_tile_attempt|Прошло
+~diag_tile_last_error|Последняя ошибка
+~diag_tile_current_step|Сейчас
+~diag_step_value|%1$d из %2$d
+~diag_not_known|Пока неизвестно
+~diag_checks_all_passed|Всё готово
+PL ~diag_checks_problems|Нужно внимание: %1$d
+~diag_checking|Проверяю…
+~diag_status_pass|Хорошо
+~diag_status_warn|Внимание
+~diag_status_fail|Проблема
+~diag_status_info|Заметка
+~diag_fix|Исправить
+~diag_resume|Продолжить
+~diag_fix_a11y|Исправить: %1$s
+~diag_auth_ok|Файлы CarPlay на месте
+~diag_auth_bundled|Есть в этой сборке.
+~diag_auth_installed|Остались от прошлой сборки.
+~diag_auth_missing|Нет файлов CarPlay
+~diag_auth_missing_note|Без них CarPlay не подключится. Android Auto работает.
+~diag_auth_external|CarPlay через внешний чип
+~diag_auth_external_body|Используется %1$s.
+~diag_auth_target_ch341|чип по USB
+~diag_auth_target_i2c|чип на плате
+~diag_auth_target_remote|удалённый сервер
+~diag_bt_on|Bluetooth включён
+~diag_bt_off|Bluetooth выключен
+~diag_bt_off_body|Без него нельзя подключиться без провода.
+~diag_stereo_bt_ok|Bluetooth магнитолы
+~diag_stereo_bt_ok_body|Встроенный, подходит для CarPlay и Android Auto.
+~diag_stereo_bt_external|Bluetooth - отдельный модуль
+~diag_stereo_bt_external_body|Найдено: %1$s. Без провода здесь пока нельзя, кабель работает.
+~diag_stereo_bt_external_denied_body|Найдено: %1$s. Android не даёт к нему доступ, кабель работает.
+~diag_stereo_bt_maybe|Bluetooth может быть отдельным модулем
+~diag_stereo_bt_maybe_body|Найдено: %1$s. Без провода может работать. Если нет, кабель работает.
+~diag_stereo_bt_proven_module|Прошлый раз подключилось через модуль, он и используется.
+~diag_stereo_bt_proven_own|Прошлый раз подключилось через Bluetooth экрана, он и используется.
+~diag_stereo_bt_override_note|Включено "Через модуль Bluetooth магнитолы".
+~diag_stereo_signal_service|работает служба модуля
+~diag_stereo_signal_fyt_setting|модуль указан в настройках магнитолы
+~diag_stereo_signal_fyt_port|порт модуля FYT
+~diag_stereo_signal_module_port|порт модуля
+~diag_stereo_signal_module_setting|в настройках отмечен внешний модуль
+~diag_bt_absent|Здесь нет Bluetooth
+~diag_bt_absent_body|Подключай кабелем.
+~diag_bt_perm_ok|Bluetooth разрешён
+~diag_bt_perm_missing|Bluetooth не разрешён
+~diag_bt_perm_body|Нужен, чтобы находить телефоны.
+PL ~diag_phones_count|Связанных телефонов: %1$d
+~diag_phones_body|Для каждого выбирается CarPlay или Android Auto.
+PL ~diag_phones_unknown|Тип пока неизвестен: %1$d. Подключи один раз, и определится.
+~diag_phones_none|Нет связанных телефонов
+~diag_phones_none_body|Сначала свяжи телефон по Bluetooth.
+~diag_auto_on|Автоподключение включено
+~diag_auto_paused|Автоподключение на паузе
+~diag_auto_paused_body|Встаёт на паузу, когда ты отключаешь телефон.
+~diag_auto_off|Автоподключение выключено
+~diag_auto_off_body|Включается в настройках.
+~diag_location_ok|Местоположение разрешено
+~diag_location_missing|Местоположение не разрешено
+~diag_location_body|Нужно для подключения без провода.
+~diag_nearby_ok|Устройства Wi-Fi рядом разрешены
+~diag_nearby_missing|Устройства Wi-Fi рядом не разрешены
+~diag_nearby_body|Нужно для связи по Wi-Fi.
+~diag_mic_ok|Микрофон разрешён
+~diag_mic_missing|Микрофон не разрешён
+~diag_mic_body|Нужен для звонков и помощника.
+~diag_notif_ok|Уведомления разрешены
+~diag_notif_missing|Уведомления не разрешены
+~diag_notif_body|Показывают, что телефон готов.
+~diag_privacy_ok|Микрофон и камера включены
+~diag_privacy_off|Микрофон или камера отключены
+~diag_privacy_body|Пока они отключены, Android не пускает телефоны по USB.
+~diag_overlay_ok|Показ поверх программ разрешён
+~diag_overlay_missing|Показ поверх программ не разрешён
+~diag_overlay_body|Нужен для плавающей кнопки и запуска, когда телефон рядом.
+~diag_battery_ok|Работа в фоне разрешена
+~diag_battery_on|Работа в фоне ограничена
+~diag_battery_body|Магнитола может остановить программу и не заметить телефон.
+~diag_usb_ok|USB работает
+~diag_usb_ok_body|Телефоны можно подключать кабелем.
+~diag_usb_missing|USB не подходит
+~diag_usb_missing_body|Подключай без провода.
+~diag_p2p_ok|Wi-Fi Direct есть
+~diag_p2p_skipped|Wi-Fi Direct отключён на этой магнитоле
+~diag_p2p_skipped_body|Магнитола дважды перезагрузилась от него, поэтому не используется с %1$s.
+~diag_p2p_try_again|Попробовать снова
+~diag_p2p_missing|Нет Wi-Fi Direct
+~diag_p2p_missing_body|Нужна точка доступа.
+~diag_avc_ok|Видеочип H.264
+~diag_avc_missing|Нет видеочипа H.264
+~diag_avc_missing_body|Картинка может тормозить.
+~diag_hevc_ok|Видеочип HEVC
+~diag_hevc_missing|Нет видеочипа HEVC
+~diag_hevc_missing_body|Не страшно, используется H.264.
+~diag_decoder_detail|%1$s, до %2$s
+~diag_summary_body|Проверяется каждый раз, когда открываешь эту страницу.
+~diag_open_settings|Открыть настройки
+~diag_log_title|Журнал
+~diag_log_body|Последние события, новые сверху. Адреса скрыты.
+~diag_log_filter_all|Все
+~diag_log_share|Отправить журнал
+~diag_log_copy|Скопировать журнал
+~diag_log_copied|Журнал скопирован.
+~diag_log_share_subject|Журнал подключения
+~diag_log_share_chooser|Отправить журнал
+~diag_log_loading|Читаю…
+~diag_log_empty_title|Пока пусто
+~diag_log_empty_filtered|От %1$s пока ничего
+~diag_log_empty_body|Строки появятся, когда подключится телефон.
+~diag_hotspot_ok|Не в точке доступа телефона
+~diag_hotspot_on_phone|Магнитола в точке доступа телефона
+~diag_hotspot_body|Её Wi-Fi подключён к %1$s. CarPlay и Android Auto без провода выключают эту точку, и связь рвётся. Забудь эту сеть здесь.
+~diag_unisoc_usb|Чип Unisoc
+~diag_unisoc_usb_body|На некоторых экранах с ним CarPlay по кабелю не доходит до конца. Тогда подключай без провода.
+~diag_clock_ok|Время верное
+~diag_clock_wrong|Время неверное
+~diag_clock_body|Поставь дату или подключи интернет.
+~diag_storage_ok|Места хватает
+~diag_storage_low|Почти нет места
+~diag_storage_body|Свободно меньше 100 МБ.
+~diag_vpn_ok|Другого VPN нет
+~diag_vpn_other|Включён другой VPN
+~diag_vpn_body|Он мешает CarPlay по кабелю. Выключи его.
+~diag_competing_ok|Других таких программ нет
+~diag_competing_found|Есть другая такая программа
+~diag_competing_body|%1$s может забрать телефон первой. Если не подключается, выключи её.
+~diag_competing_zlink_body|%1$s может забрать телефон первой. Останови её.
+~diag_pause_zlink|Остановить zLink
+~about_title|О программе
+~about_tagline|CarPlay и Android Auto в одной программе.
+~about_version_tag|Версия %1$s
+~about_engines|Что внутри
+~about_open_source|Открытый код
+~about_carplay_engine|Основа CarPlay
+~about_aa_engine|Основа Android Auto
+~about_device|Эта магнитола
+~about_licenses|Лицензии
+~about_licenses_body|Сделано на основе CarLink 1.1.2 (автор F-e-n-y-x), лицензия GNU AGPL v3. Изменено для личного использования.
+~about_credits|Авторы
+~about_credits_body|CarLink, DiPlay, DiAuto, Open Headunit, headunit и другие
+~about_source|Исходный код
+~about_source_body|Отсканируй телефоном. Наши изменения: github.com/Kamranmakh/legche, ветка telefon-avto.
+~about_qr_carplay|Основа CarPlay (DiPlay)
+~about_qr_aa|Основа Android Auto (DiAuto)
+~about_qr_a11y|QR-код: %1$s
+~about_legal|Товарные знаки
+~about_trademarks|CarPlay - знак Apple Inc. Android Auto - знак Google LLC. Программа не связана с ними.
+~about_not_certified|Основа CarPlay (DiPlay) не сертифицирована Apple.
+~about_close|Закрыть
+~about_licenses_intro|Программа основана на CarLink, в нём соединены DiPlay (GNU GPL v3) и DiAuto (GNU AGPL v3). Всё вместе распространяется по GNU AGPL v3: можно копировать, менять и делиться на этих условиях. Без гарантий.
+~about_licenses_source|По лицензии ты вправе получить весь исходный код. Ссылки - в QR-кодах на странице "О программе".
+~about_components|Части
+~about_full_texts|Полные тексты лицензий
+~about_text_unavailable|Текста лицензии в этой сборке нет.
+~diag_phones|Телефоны
+~diag_detected|Что найдено
+~diag_phones_empty_title|Подключений пока не было
+~diag_phones_empty_body|После первого подключения здесь будет видно, как часто и быстро подключается телефон.
+~diag_phone_attempts|%1$s · %2$d из %3$d удачно
+~diag_phone_rate_description|Удачно в %1$d%% случаев
+~diag_phone_typical|Обычно за
+~diag_phone_best|Лучше всего
+~diag_phone_not_yet|Пока нет
+~diag_phone_cable|Кабель
+~diag_phone_problems|Последние проблемы
+~diag_phone_no_problems|Проблем не было
+~diag_time_yesterday|Вчера %1$s
+~diag_problem_no_answer|Телефон не ответил
+~diag_problem_bluetooth|Не вышло по Bluetooth
+~diag_problem_external_bt|Bluetooth магнитолы недоступен
+~diag_problem_external_module|Модуль Bluetooth не ответил
+~diag_problem_refused_wifi|Телефон не принял Wi-Fi машины
+~diag_problem_unreached|Телефон не подключился по Wi-Fi
+~diag_problem_wifi_off|Телефон не вошёл в Wi-Fi машины
+~diag_problem_dropped|Связь прервалась
+~diag_problem_decoder|Не показалась картинка
+~diag_problem_wifi_setup|Не включилась связь по Wi-Fi
+~diag_problem_usb|Не вышло по USB
+~diag_problem_blocked|Не хватало разрешения
+~diag_problem_auth|CarPlay не смог войти
+~diag_problem_mfi_chip|Чип CarPlay не ответил
+~diag_problem_wrong_type|Не тот тип телефона
+~diag_problem_engine|Программа остановилась
+~diag_problem_slow_reaching|Долго отвечал
+~diag_problem_slow_handshake|Долго договаривались
+~diag_problem_slow_linking|Долго входил в Wi-Fi
+~diag_problem_slow_picture|Долго запускалась картинка
+~diag_problem_slow_total|Слишком долго
+~diag_problem_other|Проблема с подключением
+~diag_call_test|Проверить микрофон
+~diag_call_test_detail|Запишет 5 секунд и проиграет, как в звонке.
+~diag_call_test_start|Записать 5 с
+~diag_call_test_recording|Записываю, говори
+~diag_call_test_playing|Проигрываю
+~diag_call_test_result|Готово. Самое громкое место: %1$d%%.
+~diag_call_test_clipped|Готово, но голос слишком громкий. Убавь микрофон.
+~diag_call_test_silent|Ничего не слышно. Возможно, микрофон занят.
+~diag_call_test_failed|Микрофон не открылся.
+~diag_call_test_permission|Нужно разрешение на микрофон.
+~diag_call_test_busy|Не во время подключения: микрофон занят телефоном.
+PL ~diag_checks_passed|Хорошо: %1$d
+~diag_checks_show|Показать
+~diag_checks_hide|Скрыть
+~diag_host_title|Это %1$s (%2$s)
+~diag_host_head_unit|магнитола
+~diag_host_tablet|планшет
+~diag_host_phone|телефон
+~diag_host_low|не точно
+~diag_host_medium|скорее всего
+~diag_host_high|точно
+~diag_host_width|ширина %1$s dp
+~diag_host_firmware|прошивка %1$s
+~diag_host_set_car|выбрано: магнитола
+~diag_host_set_handheld|выбрано: телефон или планшет
+~diag_host_automotive|автомобильный Android
+~diag_host_no_battery|нет батареи и сотовой связи
+~diag_host_no_accelerometer|нет датчика движения
+~diag_host_car_mode|режим машины
+~diag_host_battery|есть батарея
+~diag_host_radio|есть сотовая связь
+~diag_fact_type|Тип: %1$s (%2$s)
+~diag_fact_has_run|Работало: %1$s
+~diag_fact_maker|Марка: %1$s (%2$s)
+~diag_fact_model|Модель: %1$s (%2$s)
+~diag_fact_model_unknown|Модель: %1$s (%2$s)
+~diag_fact_system|Система: %1$s (%2$s)
+~diag_fact_name|Имя: %1$s (%2$s)
+~diag_phone_android|Телефон Android
+~diag_source_setup|выбрано при настройке
+~diag_source_name|по имени
+~diag_source_bluetooth|по Bluetooth
+~diag_source_session|сообщил телефон
+~diag_source_driver|выбрал ты

@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+"""
+"Телефон": our look and language for CarLink 1.1.2 (F-e-n-y-x/CarLink, GNU AGPL v3).
+Takes the author's release program, changes names, words, colours, font and icon, removes what a single car does
+not need, and builds it again. The connection itself is not touched.
+Usage: sdelat.py <unpacked by apktool d> <Inter fonts dir>
+"""
+import re,sys,os,glob,shutil,struct
+D,F=sys.argv[1],sys.argv[2];H=os.path.dirname(os.path.abspath(__file__));NEW='uz.myscreen.phone';OLD='com.carlink.app'
+rd=lambda f:open(f,encoding='utf8').read()
+def wr(f,t):
+    os.makedirs(os.path.dirname(f),exist_ok=True);open(f,'w',encoding='utf8').write(t)
+def one(f,a,b,n=1):
+    t=rd(f);assert t.count(a)==n,(f,a[:70],t.count(a));wr(f,t.replace(a,b))
+def find(name):
+    l=[f for f in glob.glob(D+'/smali*/**/'+glob.escape(name),recursive=True)];assert len(l)==1,(name,l);return l[0]
+smali=glob.glob(D+'/smali*/com/carlink/**/*.smali',recursive=True)
+# ---- words
+ru={}
+for f in('teksty-1.txt','teksty-2.txt','teksty-3.txt'):
+    for l in open(H+'/'+f,encoding='utf8'):
+        k,v=l.rstrip('\n').split('|',1);ru[k.replace('~','carlink_')]=v
+ru['carlink_about_updates_unsupported']='Обновляется вместе с "Мой экран"'
+esc=lambda s:s.replace('&','&amp;').replace('<','&lt;').replace('"','\\"').replace("'","\\'")
+KEEP=re.compile(r'carlink_about_(licenses|credits|lic_|credit_)')
+used=set()
+def words(m):
+    k,a,v=m[1],m[2],m[3]
+    if k in ru: used.add(k);f=' formatted="false"' if 'formatted' in a else '';return f'<string name="{k}"{f}>{esc(ru[k])}</string>'
+    if 'CarLink' in v and not KEEP.match(k): v=v.replace('CarLink','Телефон')
+    return f'<string name="{k}"{a}>{v}</string>'
+f=D+'/res/values/strings.xml';wr(f,re.sub(r'<string name="([^"]+)"([^>]*)>(.*?)</string>',words,rd(f),flags=re.S))
+def many(m):
+    k='PL '+m[1]
+    if k not in ru: return m[0]
+    used.add(k);return f'<plurals name="{m[1]}">\n        <item quantity="other">{esc(ru[k])}</item>\n        <item quantity="one">{esc(ru[k])}</item>\n        <item quantity="few">{esc(ru[k])}</item>\n        <item quantity="many">{esc(ru[k])}</item>\n    </plurals>'
+f=D+'/res/values/plurals.xml';wr(f,re.sub(r'<plurals name="([^"]+)">(.*?)</plurals>',many,rd(f),flags=re.S))
+print('words',len(used),'not in the program:',sorted(set(ru)-used))
+for d in glob.glob(D+'/res/values-*'):
+    if re.fullmatch(r'values-(es|fr|pt|sl|en)(-r\w+)?',os.path.basename(d)):
+        for n in('strings.xml','plurals.xml'):
+            if os.path.exists(d+'/'+n): os.remove(d+'/'+n)
+        if not os.listdir(d): os.rmdir(d)
+# ---- colours: black, our cards, our accent
+C={'0D0D0E':'000000','161618':'1A1A1A','202023':'2A2A2A','2A2A2D':'2A2A2A','F2F2F0':'F2F2F2','9C9C97':'9A9A9A','66665F':'666666','3E6AE1':'3A4D8F','7C9BFF':'B8C4F8','08080A':'000000',
+ '121213':'000000','5BD6F0':'B8C4F8','03222B':'1B2850','12343E':'26345C','BFF2FB':'DDE3FF','0C1016':'000000','07090D':'000000','24282D':'1A1A1A','1B1E24':'1A1A1A','12161C':'121212','2C3036':'2A2A2A',
+ '16324A':'000000','111A26':'000000','A9B3C0':'9A9A9A','EEF2F6':'F2F2F2','2A2F37':'2A2A2A','6E7884':'666666','8A95A3':'9A9A9A','9DB8FF':'B8C4F8','0E141B':'000000'}
+def s32(v): return v-(1<<32) if v>>31 else v
+def hx(v,suf=''): return ('-' if v<0 else '')+hex(abs(v))+suf
+M={}
+for a,b in C.items():
+    for al in('FF','DB'):
+        x,y=s32(int(al+a,16)),s32(int(al+b,16));M[hx(x)]=hx(y);M[hx(x<<32,'L')]=hx(y<<32,'L')
+M['0x337c9bff']='0x33b8c4f8';n=0
+pat=re.compile(r'(const(?:-wide)?(?:/high16|/32)? [vp]\d+, )(-?0x[0-9a-f]+L?)\b')
+for f in smali:
+    t=rd(f);c=0
+    def col(m):
+        global n
+        if m[2] in M: n+=1;return re.sub(r'/high16|/32','',m[1])+M[m[2]]
+        return m[0]
+    u=pat.sub(col,t)
+    if u!=t: wr(f,u)
+print('colours',n)
+for f in glob.glob(D+'/res/values*/colors.xml')+glob.glob(D+'/res/values*/styles.xml')+glob.glob(D+'/res/drawable*/carlink_*.xml'):
+    t=rd(f);u=re.sub(r'#(ff)?([0-9a-fA-F]{6})\b',lambda m:'#ff'+C[m[2].upper()] if m[2].upper() in C else m[0],t,flags=re.I)
+    if u!=t: wr(f,u)
+for d in('values','values-night'):
+    f=D+f'/res/{d}/colors.xml';t=rd(f)
+    for k,v in{'carlink_window_background':'#ff000000','carlink_window_surface':'#ff000000','carlink_accent':'#ffb8c4f8','carlink_icon_background':'#ff26345c'}.items(): t=re.sub(rf'(<color name="{k}">)[^<]*',rf'\g<1>{v}',t)
+    wr(f,t)
+# ---- always dark, no first-time questions, no author's updater
+P=find('UiPreferences.smali');one(P,'ThemeMode;->FOLLOW_SYSTEM:','ThemeMode;->DARK:')
+f=find('CarLinkAppKt$$ExternalSyntheticLambda2.smali');t=rd(f);i=t.index('"setup_done"');j=t.index('if-nez',i);t=t[:i]+re.sub(r'move-result (v\d+)',r'const/4 \1, 0x1',re.sub(r'invoke-interface \{[^}]*\}, Landroid/content/SharedPreferences;->getBoolean\(Ljava/lang/String;Z\)Z\s*','',t[i:j],count=1),count=1)+t[j:];wr(f,t)
+f=find('HomeActivity$autoUpdateCheck$1.smali');t=rd(f);i=t.index('.method public final run()V');j=t.index('.end method',i);wr(f,t[:i]+'.method public final run()V\n    .locals 0\n\n    return-void\n'+t[j:])
+# ---- rows that are not for one own car: brand, set up again, reports to the author
+def drop(f,after,call,times=1):
+    t=rd(f);i=t.index(after)
+    for _ in range(times):
+        m=re.compile(r'\n    invoke-static(?:/range)? \{[^}]*\}, [^\n]*;->'+call+r'\([^\n]*\)V\n').search(t,i);assert m and m.start()-i<9000,(f,call);t=t[:m.start()]+'\n    nop\n'+t[m.end():];i=m.start()
+    wr(f,t)
+ident=lambda s:re.search(r'name="%s" id="(0x[0-9a-f]+)"'%s,rd(D+'/res/values/public.xml'))[1]
+f=find('SettingsPagesKt$$ExternalSyntheticLambda31.smali');k=ident('carlink_settings_car_brand');drop(f,k,'ChoiceRow');drop(f,k,'GroupDivider')
+f=find('SettingsPagesKt$$ExternalSyntheticLambda10.smali');k=ident('carlink_settings_setup_again');drop(f,k,'LinkRow');drop(f,k,'GroupDivider')
+def silent(f,name):
+    t=rd(f);m=re.search(r'\.method public static final '+name+r'\([^\n]*\)V\n',t);j=t.index('.end method',m.end());wr(f,t[:m.end()]+'    .locals 0\n\n    return-void\n'+t[j:])
+silent(find('DiagnosticsScreenKt.smali'),'ReportButton');silent(find('FailureScreenKt.smali'),'ReportRow')
+# ---- CarPlay's key: taken from the author's program already in the car, never published with ours
+B=find('DiPlayBootstrap.smali');t=rd(B);m=re.search(r'invoke-virtual \{(p\d|v\d+)\}, Landroid/content/Context;->getAssets\(\)Landroid/content/res/AssetManager;',t);t=t.replace(m[0],'invoke-static {%s}, Luz/myscreen/phone/Key;->assets(Landroid/content/Context;)Landroid/content/res/AssetManager;'%m[1]);wr(B,t)
+shutil.copytree(H+'/smali',D+'/smali_classes3',dirs_exist_ok=True);shutil.rmtree(D+'/assets/offline-mfi',ignore_errors=True)
+# ---- name on the iPhone
+f=find('CarLinkApplication.smali');t=rd(f);m=re.search(r'invoke-direct \{v\d+, (v\d+), v\d+\}, Lcom/carlink/core/connection/CarLinkConfig;-><init>\(Ljava/lang/String;',t);t=t[:m.start()]+f'const-string {m[1]}, "Avto"\n\n    '+t[m.start():];wr(f,t)
+# ---- own name for Android
+f=D+'/AndroidManifest.xml';t=rd(f);t=t.replace(f'package="{OLD}"',f'package="{NEW}"')
+t=re.sub(r'(android:(?:authorities|taskAffinity|permission|readPermission|writePermission)=")com\.carlink\.app',r'\g<1>'+NEW,t)
+t=re.sub(r'(<(?:uses-)?permission [^>]*android:name=")com\.carlink\.app',r'\g<1>'+NEW,t);t=re.sub(r'(<action android:name=")com\.carlink\.app',r'\g<1>'+NEW,t)
+wr(f,t);left=[l.strip()[:160] for l in t.split('\n') if re.search(r'"com\.carlink\.app[^"]*"',l) and not re.search(r'android:name="com\.carlink\.app\.[\w.$]+"|targetActivity',l)];print('left in manifest',left)
+for f in glob.glob(D+'/smali*/com/**/*.smali',recursive=True):
+    t=rd(f)
+    if '"com.carlink.app' not in t or f.endswith('/update/Updates.smali'): continue
+    u=re.sub(r'"com\.carlink\.app("|\.(?:action|extra|permission)\.|\.hudtest|\.update\.INSTALL_STATUS)',lambda m:'"'+NEW+m[1],t)
+    if f.endswith('ProjectionVisibility.smali'): pass
+    if u!=t: wr(f,u)
+f=D+'/apktool.yml';t=rd(f);t=re.sub(r'versionCode: \d+','versionCode: 1001',t);t=re.sub(r'versionName: .*','versionName: 1.0',t);wr(f,t)
+# ---- font: the same Inter, whole, with Cyrillic
+for a,b in{'carlink_inter_regular':'Inter-Regular','carlink_inter_medium':'Inter-Medium','carlink_inter_semibold':'Inter-SemiBold','carlink_inter_display_semibold':'InterDisplay-SemiBold','carlink_geist_light':'Inter-Light','carlink_geist_regular':'Inter-Regular','carlink_geist_medium':'Inter-Medium'}.items(): shutil.copy(f'{F}/{b}.ttf',f'{D}/res/font/{a}.ttf')
+for a in glob.glob(H+'/res/**/*.xml',recursive=True): shutil.copy(a,D+'/res/'+os.path.relpath(a,H+'/res'))
