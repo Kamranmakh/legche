@@ -1,0 +1,1 @@
+package com.carlink.app.ui.home;public interface HomeActions{void disconnect();void retry();void returnToProjection();void openPhones();void navigate(com.carlink.app.ui.Route r);void connect(com.carlink.core.detect.PairedPhone p);}

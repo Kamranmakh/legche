@@ -1,0 +1,60 @@
+package uz.myscreen.phone;
+import android.animation.*;import android.app.Activity;import android.content.*;import android.graphics.*;import android.os.*;import android.view.*;import android.widget.*;
+import com.carlink.app.ui.*;import com.carlink.app.ui.home.*;import com.carlink.core.core.*;import com.carlink.core.detect.PairedPhone;
+/** The only thing on the screen while the phone connects: a turning shape with a phone in it, one line of words, one button. */
+public class Load extends FrameLayout{
+ static final int AC=0xffb8c4f8,SOFT=0xff26345c,TEXT=0xfff2f2f2,DIM=0xff9a9a9a;
+ static final Handler h=new Handler(Looper.getMainLooper());
+ static Load home,car;static HomeUi ui;static HomeActions act;
+ /** FlowHome is about to draw: remember what it draws from. */
+ public static void data(Object u,Object a){ui=(HomeUi)u;act=(HomeActions)a;}
+ /** ...and this is the state it has worked out. */
+ public static void mode(final Enum<?> m){final HomeUi u=ui;final HomeActions a=act;if(u==null||a==null)return;final boolean c=a.getClass().getName().contains("Waiting");h.post(new Runnable(){public void run(){try{times(u,m.name());Load l=c?car:home;if(l!=null)l.show(m.name(),u,a);}catch(Throwable t){Load l=c?car:home;if(l!=null)l.gone();}}});}
+ public static void over(Activity a){try{home=new Load(a,false);a.addContentView(home,new ViewGroup.LayoutParams(-1,-1));}catch(Throwable t){home=null;}}
+ public static View wrap(View v){try{FrameLayout f=new FrameLayout(v.getContext());f.addView(v,-1,-1);car=new Load(v.getContext(),true);f.addView(car,-1,-1);return f;}catch(Throwable t){return v;}}
+ final boolean waiting;final float s;final View ring;final Phone pic;final TextView title,hint,one,two;final View gear;ObjectAnimator turn;String now="";long awayAt=-100000;boolean away;HomeActions a;HomeUi u;
+ Typeface font(String n){try{return (Typeface)android.content.res.Resources.class.getMethod("getFont",int.class).invoke(getResources(),getResources().getIdentifier(n,"font",getContext().getPackageName()));}catch(Throwable t){return Typeface.DEFAULT;}}
+ int d(float v){return Math.round(v*s);}
+ TextView label(float z,int c,String f){TextView t=new TextView(getContext());t.setTextSize(0,z*s);t.setTextColor(c);t.setTypeface(font(f));t.setGravity(Gravity.CENTER);t.setIncludeFontPadding(false);return t;}
+ TextView button(int bg,int fg){TextView t=label(25,fg,"carlink_inter_medium");t.setPadding(d(44),0,d(44),0);t.setMinWidth(d(220));
+  android.graphics.drawable.GradientDrawable g=new android.graphics.drawable.GradientDrawable();g.setColor(bg);g.setCornerRadius(d(36));t.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(0x40ffffff),g,null));return t;}
+ Load(Context c,boolean w){super(c);waiting=w;android.util.DisplayMetrics q=getResources().getDisplayMetrics();s=Math.min(Math.max(q.widthPixels,q.heightPixels)/1280f,Math.min(q.widthPixels,q.heightPixels)/720f);setBackgroundColor(0xff000000);setClickable(true);
+  LinearLayout k=new LinearLayout(c);k.setOrientation(1);k.setGravity(Gravity.CENTER_HORIZONTAL);FrameLayout b=new FrameLayout(c);ring=new Ring(c);ring.setLayerType(LAYER_TYPE_HARDWARE,null);b.addView(ring,new LayoutParams(d(220),d(220)));pic=new Phone(c);b.addView(pic,new LayoutParams(d(220),d(220)));k.addView(b);
+  title=label(42,TEXT,"carlink_inter_display_semibold");k.addView(title,lp(d(38),-2));hint=label(24,DIM,"carlink_inter_regular");k.addView(hint,lp(d(16),-2));
+  LinearLayout r=new LinearLayout(c);r.setGravity(Gravity.CENTER);one=button(AC,0xff1b2850);two=button(0xff1a1a1a,TEXT);r.addView(one,new LinearLayout.LayoutParams(-2,d(72)));LinearLayout.LayoutParams z=new LinearLayout.LayoutParams(-2,d(72));z.leftMargin=d(18);r.addView(two,z);k.addView(r,lp(d(42),-2));
+  addView(k,new LayoutParams(-2,-2,Gravity.CENTER));gear=new Gear(c);LayoutParams g=new LayoutParams(d(84),d(84),Gravity.RIGHT|Gravity.TOP);g.topMargin=d(68);g.rightMargin=d(20);addView(gear,g);
+  gear.setOnClickListener(new OnClickListener(){public void onClick(View v){if(a==null)return;leave();a.navigate(Route.SETTINGS);}});
+  title.setText("");hint.setText("");one.setVisibility(GONE);two.setVisibility(INVISIBLE);gear.setVisibility(w?GONE:VISIBLE);if(!w)h.postDelayed(new Runnable(){public void run(){if(now.length()==0)gone();}},2500);}
+ static LinearLayout.LayoutParams lp(int top,int hh){LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-2,hh);p.topMargin=top;return p;}
+ void leave(){if(waiting)return;away=true;awayAt=SystemClock.uptimeMillis();gone();}
+ void gone(){setVisibility(GONE);spin();}
+ protected void onAttachedToWindow(){super.onAttachedToWindow();spin();}
+ protected void onDetachedFromWindow(){super.onDetachedFromWindow();if(turn!=null)turn.cancel();turn=null;h.removeCallbacks(late);if(home==this)home=null;if(car==this)car=null;}
+ public void onWindowFocusChanged(boolean f){super.onWindowFocusChanged(f);if(f&&!waiting&&away&&SystemClock.uptimeMillis()-awayAt>1500&&now.equals("CONNECTING")){away=false;setVisibility(VISIBLE);}spin();}
+ void spin(){boolean on=isShown()&&isAttachedToWindow()&&!now.equals("READY_PHONE")&&!now.equals("NOT_ANSWERING");if(on&&turn==null){turn=ObjectAnimator.ofFloat(ring,"rotation",ring.getRotation(),ring.getRotation()+360);turn.setDuration(9000);turn.setInterpolator(new android.view.animation.LinearInterpolator());turn.setRepeatCount(-1);turn.start();}else if(!on&&turn!=null){turn.cancel();turn=null;}}
+ static boolean android(HomeUi u){LinkState l=u.home.link;if(l.engine!=null)return l.engine==Engine.ANDROID_AUTO;return u.home.defaultPhone!=null&&u.home.defaultPhone.kind==PhoneKind.ANDROID;}
+ final Runnable late=new Runnable(){public void run(){if(now.equals("CONNECTING"))hint.setText("Разблокируй телефон и держи рядом");}};
+ void put(TextView t,String w,OnClickListener c){t.setVisibility(w==null?GONE:VISIBLE);t.setText(w==null?"":w);t.setOnClickListener(c);}
+ void show(String m,HomeUi x,HomeActions y){u=x;a=y;boolean first=!m.equals(now);if(first&&m.equals("CONNECTING"))away=false;now=m;
+  final boolean dr=android(x);String tel=dr?"Android":"iPhone",app=dr?"Android Auto":"CarPlay";boolean mine=m.equals("CONNECTING")&&x.home.link.notice==null||m.equals("READY_PHONE")&&x.home.defaultPhone!=null&&!waiting||m.equals("NOT_ANSWERING")||m.equals("CONNECTED");
+  if(!mine||away&&!waiting){gone();return;}
+  OnClickListener stop=new OnClickListener(){public void onClick(View v){a.disconnect();}};gear.setVisibility(waiting?GONE:VISIBLE);if(first){h.removeCallbacks(late);hint.setText("");}
+  if(m.equals("CONNECTING")){title.setText("Подключаю "+tel);if(first)h.postDelayed(late,14000);put(one,null,null);put(two,"Отмена",stop);}
+  else if(m.equals("CONNECTED")){if(waiting){title.setText("Открываю "+app);put(one,null,null);put(two,"Отмена",stop);}else{title.setText(app+" работает");put(one,"Вернуться",new OnClickListener(){public void onClick(View v){a.returnToProjection();}});put(two,"Отключить",stop);}}
+  else if(m.equals("NOT_ANSWERING")){title.setText(tel+" не отвечает");hint.setText("Разблокируй его и проверь Bluetooth");put(one,"Ещё раз",new OnClickListener(){public void onClick(View v){a.retry();}});put(two,"Отмена",stop);}
+  else{String n=x.home.defaultPhone.name;title.setText(n==null||n.length()==0?tel:n);put(one,"Подключить",new OnClickListener(){public void onClick(View v){PairedPhone p=u.home.defaultPhone;if(p!=null)a.connect(p);}});put(two,"Другой телефон",new OnClickListener(){public void onClick(View v){leave();a.openPhones();}});}
+  setVisibility(VISIBLE);spin();}
+ // ---- how long it took, for the report in "Мой экран"
+ static long from,at;static int step;static String log="",was="";
+ static void times(HomeUi u,String m){long t=SystemClock.elapsedRealtime();if(m.equals("CONNECTING")){if(!was.equals(m)){from=at=t;step=0;log="";}int n=u.home.link.step;if(n!=step){if(step>0)log+=part(t);step=n;at=t;}}
+  else if(was.equals("CONNECTING")&&from>0){log+=part(t);tell((m.equals("CONNECTED")?"Подключился за ":"Не вышло за ")+(t-from)/1000+" с ("+log.trim()+")"+(u.home.link.transport==null?"":", "+(u.home.link.transport.name().equals("USB")?"кабель":"без провода")));from=0;}was=m;}
+ static String part(long t){String[] n={"старт","поиск","ответ","связь","картинка"};return (step>=0&&step<5?n[step]:"шаг "+step)+" "+(t-at+500)/1000+" ";}
+ static void tell(String x){Load l=home!=null?home:car;if(l!=null)try{l.getContext().getApplicationContext().sendBroadcast(new Intent("uz.myscreen.car.TOOK").setClassName("uz.myscreen.car","uz.myscreen.car.Took").putExtra("t",x));}catch(Throwable t){}}
+ // ---- drawing
+ static class Ring extends View{final Paint p=new Paint(1);final Path q=new Path();Ring(Context c){super(c);}
+  protected void onDraw(Canvas c){float r=getWidth()/2f;q.rewind();for(int i=0;i<=180;i++){double t=i*Math.PI/90,k=r*(.915+.075*Math.cos(9*t));float x=r+(float)(k*Math.cos(t)),y=r+(float)(k*Math.sin(t));if(i==0)q.moveTo(x,y);else q.lineTo(x,y);}q.close();p.setColor(SOFT);c.drawPath(q,p);}}
+ static class Phone extends View{final Paint p=new Paint(1);Phone(Context c){super(c);}
+  protected void onDraw(Canvas c){float k=getWidth()/220f;c.scale(k,k);p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(8);p.setStrokeCap(Paint.Cap.ROUND);p.setColor(AC);c.drawRoundRect(84,65,136,155,13,13,p);c.drawLine(104,140,116,140,p);}}
+ static class Gear extends View{final Paint p=new Paint(1);final Path q=new Path();Gear(Context c){super(c);}
+  protected void onDraw(Canvas c){float k=getWidth()/84f;c.scale(k,k);q.rewind();q.setFillType(Path.FillType.EVEN_ODD);for(int i=0;i<=160;i++){double t=i*Math.PI/80,r=14.5+2.6*Math.max(-1,Math.min(1,2.2*Math.cos(8*t)));float x=42+(float)(r*Math.cos(t)),y=42+(float)(r*Math.sin(t));if(i==0)q.moveTo(x,y);else q.lineTo(x,y);}q.close();q.addCircle(42,42,5.5f,Path.Direction.CW);p.setColor(0xff6a6a6a);c.drawPath(q,p);}}
+}

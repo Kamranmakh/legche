@@ -99,6 +99,17 @@ def off(f,key):
     t=rd(f);i=t.index('"'+key+'"');m=re.compile(r'invoke-interface \{[vp]\d+, [vp]\d+, ([vp]\d+)\}, Landroid/content/SharedPreferences;->getBoolean\(Ljava/lang/String;Z\)Z\s*(?:\.line \d+\s*)*move-result ([vp]\d+)\n').search(t,i);assert m and m.start()-i<1500,(f,key)
     wr(f,t[:m.start()]+f'const/4 {m[1]}, 0x0\n\n    '+m[0]+('' if m[1]==m[2] else f'\n    const/4 {m[1]}, 0x1\n')+t[m.end():])
 for f in('CarPlayHostActivity.smali','AdvancedSettings$all$35.smali'): off(find(f),'audio_focus_auto_yield')
+# ---- one clean screen while the phone connects (java/, added to the program as helper.dex): told the state by FlowHome
+L='Luz/myscreen/phone/Load;'
+f=find('HomeFlowUiKt.smali');t=rd(f);i=t.index('.method public static final FlowHome(');j=t.index('.end method',i);b=t[i:j]
+m=re.search(r'\.locals \d+\n',b);b=b[:m.end()]+f'\n    invoke-static/range {{p0 .. p1}}, {L}->data(Ljava/lang/Object;Ljava/lang/Object;)V\n'+b[m.end():]
+k='HomeMode;->CONNECTING:Lcom/carlink/app/ui/home/HomeMode;\n';x=b.index(k)+len(k);m=re.compile(r'\s*(?:\.line \d+\s*)*:goto_\w+\n').match(b,x);v=re.search(r'sget-object (v\d+), \S+$',b[:x].rstrip())[1];assert m and v=='v2'
+b=b[:m.end()]+f'    invoke-static {{{v}}}, {L}->mode(Ljava/lang/Enum;)V\n'+b[m.end():];wr(f,t[:i]+b+t[j:])
+f=find('HomeActivity.smali');t=rd(f);m=re.search(r'invoke-static \{p0, p1\}, Landroidx/activity/compose/ComponentActivityKt;->setContent\$default[^\n]*\n',t);t=t[:m.end()]+f'\n    invoke-static {{p0}}, {L}->over(Landroid/app/Activity;)V\n'+t[m.end():];wr(f,t)
+f=find('CarLinkApplication$onCreate$1.smali');t=rd(f);i=t.index('ComposeView;->setContent(');j=t.index('return-object p0',i);t=t[:j]+f'invoke-static {{p0}}, {L}->wrap(Landroid/view/View;)Landroid/view/View;\n\n    move-result-object p0\n\n    '+t[j:];wr(f,t)
+f=D+'/res/layout/activity_headunit.xml';t=rd(f);t=t.replace('"#cc000000"','"#ff000000"').replace('android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">','android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">',1).replace('<LinearLayout android:gravity="center_vertical"','<LinearLayout android:gravity="center"',1).replace('android:layout_width="32.0dip" android:layout_height="32.0dip"','android:layout_width="120.0dip" android:layout_height="120.0dip"').replace('android:indeterminateTint="@android:color/white"','android:indeterminateTint="#ffb8c4f8"').replace('android:textSize="27.0sp"','android:textSize="28.0sp" android:fontFamily="@font/carlink_inter_display_semibold" android:layout_marginTop="24.0dip"').replace(' android:text="@string/android_auto_starting" android:layout_marginStart="16.0dip"',' android:text="@string/android_auto_starting"');wr(f,t)
+f=D+'/res/values/strings.xml';t=rd(f);t=re.sub(r'(<string name="android_auto_starting">)[^<]*',r'\g<1>Открываю Android Auto',t);wr(f,t)
+f=D+'/AndroidManifest.xml';t=rd(f);t=t.replace('</application>','<receiver android:name="uz.myscreen.phone.Wake" android:exported="true" android:permission="android.permission.INSTALL_PACKAGES"/></application>');wr(f,t)
 # ---- own name for Android
 f=D+'/AndroidManifest.xml';t=rd(f);t=t.replace(f'package="{OLD}"',f'package="{NEW}"')
 t=re.sub(r'(android:(?:authorities|taskAffinity|permission|readPermission|writePermission)=")com\.carlink\.app',r'\g<1>'+NEW,t)
@@ -111,7 +122,7 @@ for f in glob.glob(D+'/smali*/com/**/*.smali',recursive=True):
     u=re.sub(r'"com\.carlink\.app("|\.(?:action|extra|permission)\.|\.hudtest|\.update\.INSTALL_STATUS)',lambda m:'"'+NEW+m[1],t)
     if f.endswith('ProjectionVisibility.smali'): pass
     if u!=t: wr(f,u)
-f=D+'/apktool.yml';t=rd(f);t=re.sub(r'versionCode: \d+','versionCode: 1005',t);t=re.sub(r'versionName: .*','versionName: 1.4',t);wr(f,t)
+f=D+'/apktool.yml';t=rd(f);t=re.sub(r'versionCode: \d+','versionCode: 1006',t);t=re.sub(r'versionName: .*','versionName: 1.5',t);wr(f,t)
 # ---- font: the same Inter, whole, with Cyrillic
 for a,b in{'carlink_inter_regular':'Inter-Regular','carlink_inter_medium':'Inter-Medium','carlink_inter_semibold':'Inter-SemiBold','carlink_inter_display_semibold':'InterDisplay-SemiBold','carlink_geist_light':'Inter-Light','carlink_geist_regular':'Inter-Regular','carlink_geist_medium':'Inter-Medium'}.items(): shutil.copy(f'{F}/{b}.ttf',f'{D}/res/font/{a}.ttf')
 for a in glob.glob(H+'/res/**/*.xml',recursive=True): shutil.copy(a,D+'/res/'+os.path.relpath(a,H+'/res'))
