@@ -1,12 +1,12 @@
 {
- "code": 13,
- "name": "2.9",
+ "code": 14,
+ "name": "3.0",
  "car": {
-  "apk": "Moy-ekran-avto-2.9.apk",
-  "sha": "29bc05a02295b297627a967388a36f60ab456fdf3c187e322f68b723314cf3c7"
+  "apk": "Moy-ekran-avto-3.0.apk",
+  "sha": "9a26f2010f6617e24076c2fa96faffce18424d851dd2589aa9312865050d8b96"
  },
  "phone": {
-  "apk": "Moy-ekran-avto-2.9-telefon.apk",
-  "sha": "5989950c1a603e80d3f4e0c60905838edbb37eebeb35545741ce1610d138be0c"
+  "apk": "Moy-ekran-avto-3.0-telefon.apk",
+  "sha": "79dc5b9d4ab6ea68d62467053f6a91220666bff6a123013e188b4cb6118188a4"
  }
 }
