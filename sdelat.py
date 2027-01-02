@@ -136,6 +136,24 @@ f=find('FytPhoneLinkCut.smali');t=rd(f);i=t.index('.method public final onState(
 m=re.search(r'sget-object v2, [^\n]*Phase\$Connected;->INSTANCE[^\n]*\n\s*(?:\.line \d+\s*)*invoke-static \{v3, v2\}[^\n]*\n\s*(?:\.line \d+\s*)*move-result v2\n',b);assert m
 b=b[:m.end()]+'\n    invoke-static {v2}, Luz/myscreen/phone/Way;->live(Z)V\n'+b[m.end():]
 assert b.count(':cond_4\n')==2;x=b.rindex(':cond_4\n')+8;b=b[:x]+'    invoke-static {v1}, Luz/myscreen/phone/Way;->live(Z)V\n\n'+b[x:];wr(f,t[:i]+b+t[j:])
+# ---- a start that nobody asked for shows nothing (java/Way): no main page, no CarPlay page until there is a picture
+f=find('HomeLauncher.smali');t=rd(f);m=re.search(r'\.method public final openHome\([^\n]*\n\s*\.locals \d+\n',t);assert m
+t=t[:m.end()]+"""
+    invoke-static/range {p1 .. p5}, Luz/myscreen/phone/Way;->home(Landroid/content/Context;Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :ours
+
+    return-void
+
+    :ours
+"""+t[m.end():];wr(f,t)
+# ---- the first instant of every page in our colours too, and nothing of it before the page is drawn
+f=D+'/res/values/styles.xml';one(f,'<style name="Theme.Xcertplay" parent="@android:style/Theme.Material.NoActionBar">\n        <item name="android:windowBackground">@color/window_background_dark</item>','<style name="Theme.Xcertplay" parent="@android:style/Theme.Material.NoActionBar">\n        <item name="android:windowDisablePreview">true</item>\n        <item name="android:windowBackground">@color/carlink_window_background</item>')
+t=rd(f).replace('#ff0c111b','#ff000000');wr(f,t)
+for d,v in(('values','f1f1ef'),('values-night','000000')):
+    f=D+'/res/'+d+'/colors.xml';t,k=re.subn(r'(<color name="carlink_window_background">#ff)[0-9a-f]{6}',r'\g<1>'+v,rd(f));assert k==1;wr(f,t)
 # ---- own name for Android
 f=D+'/AndroidManifest.xml';t=rd(f);t=t.replace(f'package="{OLD}"',f'package="{NEW}"')
 t=re.sub(r'(android:(?:authorities|taskAffinity|permission|readPermission|writePermission)=")com\.carlink\.app',r'\g<1>'+NEW,t)
@@ -148,7 +166,7 @@ for f in glob.glob(D+'/smali*/com/**/*.smali',recursive=True):
     u=re.sub(r'"com\.carlink\.app("|\.(?:action|extra|permission)\.|\.hudtest|\.update\.INSTALL_STATUS)',lambda m:'"'+NEW+m[1],t)
     if f.endswith('ProjectionVisibility.smali'): pass
     if u!=t: wr(f,u)
-f=D+'/apktool.yml';t=rd(f);t=re.sub(r'versionCode: \d+','versionCode: 1025',t);t=re.sub(r'versionName: .*','versionName: 1.24',t);wr(f,t)
+f=D+'/apktool.yml';t=rd(f);t=re.sub(r'versionCode: \d+','versionCode: 1026',t);t=re.sub(r'versionName: .*','versionName: 1.25',t);wr(f,t)
 # ---- font: the same Inter, whole, with Cyrillic
 for a,b in{'carlink_inter_regular':'Inter-Regular','carlink_inter_medium':'Inter-Medium','carlink_inter_semibold':'Inter-SemiBold','carlink_inter_display_semibold':'InterDisplay-SemiBold','carlink_geist_light':'Inter-Light','carlink_geist_regular':'Inter-Regular','carlink_geist_medium':'Inter-Medium'}.items(): shutil.copy(f'{F}/{b}.ttf',f'{D}/res/font/{a}.ttf')
 for a in glob.glob(H+'/res/**/*.xml',recursive=True): shutil.copy(a,D+'/res/'+os.path.relpath(a,H+'/res'))

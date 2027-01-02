@@ -15,6 +15,7 @@ public class Wake extends BroadcastReceiver{
   // Spare way for music: the picture from CarPlay, the sound over the stereo's own Bluetooth, which is then not cut.
   if(i.hasExtra("via")){boolean v=i.getBooleanExtra("via",false);SharedPreferences p=c.getSharedPreferences("carlink_unified",0),q=c.getSharedPreferences("carlink",0);if(p.getBoolean("sound_car_bluetooth",false)!=v)p.edit().putBoolean("sound_car_bluetooth",v).apply();if(q.getBoolean("act_as_zlink",true)==v)q.edit().putBoolean("act_as_zlink",!v).apply();}
   if(i.getBooleanExtra("off",false))Way.off();
+  if(i.getBooleanExtra("open",false)&&Way.live)Way.open();
   Way.tell();
  }
 }
