@@ -1,13 +1,13 @@
 {
- "code": 48,
- "name": "4.24",
+ "code": 49,
+ "name": "4.25",
  "car": {
-  "apk": "Moy-ekran-avto-4.24.apk",
-  "sha": "f963225a528bba61b1afd4c6239344f1a16516ef81c28d640209dc6157f63ed6"
+  "apk": "Moy-ekran-avto-4.25.apk",
+  "sha": "a6b300e94a2d1211b5f22a646222682933f0ad7cfe7c8f63e13aa9bce14c64ce"
  },
  "phone": {
-  "apk": "Moy-ekran-avto-4.24-telefon.apk",
-  "sha": "850b5285b6d40173a865c8bd3c1a47370929d23cedfc6938bd32a6814cb0a340"
+  "apk": "Moy-ekran-avto-4.25-telefon.apk",
+  "sha": "b685045e81351faec817b6cb30b7b643597f5a89a029685a35fc395556db0795"
  },
  "more": [
   {
@@ -18,10 +18,10 @@
   },
   {
    "pkg": "uz.myscreen.phone",
-   "code": 1022,
+   "code": 1023,
    "new": true,
-   "apk": "Telefon-1.21.apk",
-   "sha": "a6f800b491ef95da3d7ae591a1e07a0264d8e07394561e263a27fabc3788d2ba"
+   "apk": "Telefon-1.22.apk",
+   "sha": "c97aa87f86376d581c00183ed3bad76cf2ccba3a66e1a5686ca61e3cc6fedd0b"
   }
  ]
 }
