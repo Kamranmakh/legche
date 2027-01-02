@@ -8,5 +8,10 @@ public class Way{
  static void tell(){Context x=c;if(x==null)return;try{x.sendBroadcast(new Intent().setClassName("uz.myscreen.car","uz.myscreen.car.Link").putExtra("cp",live).addFlags(Intent.FLAG_RECEIVER_FOREGROUND));}catch(Throwable t){}}
  /** The car's microphone for CarPlay: unless the driver has turned it off. */
  public static boolean mic(boolean can){Context x=c;try{return can&&x!=null&&x.getSharedPreferences("myscreen",0).getBoolean("mic",true);}catch(Throwable t){return false;}}
+ static int shade(){Context x=c;try{return x==null?0:x.getSharedPreferences("myscreen",0).getInt("shade",0);}catch(Throwable t){return 0;}}
+ /** The stereo's video chip stretches the iPhone's picture, and light maps burn out. Softer: say the picture already uses the whole range. */
+ public static void color(android.media.MediaFormat f){try{if(shade()>0)f.setInteger("color-range",1);}catch(Throwable t){}}
+ /** The second softer way draws the picture through the graphics chip, where contrast can be lowered. */
+ public static boolean direct(boolean d){return d&&shade()!=2;}
  static void off(){try{com.carlink.app.ui.home.HomeActions a=Load.act;if(a!=null)a.disconnect();}catch(Throwable t){}}
 }
