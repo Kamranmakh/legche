@@ -45,6 +45,8 @@ public class Load extends FrameLayout{
  final Runnable late=new Runnable(){public void run(){if(now.equals("CONNECTING"))hint.setText("Разблокируй телефон и держи рядом");}};
  void put(TextView t,String w,OnClickListener c){t.setVisibility(w==null?GONE:VISIBLE);t.setText(w==null?"":w);t.setOnClickListener(c);}
  void show(String m,HomeUi x,HomeActions y){u=x;a=y;boolean first=!m.equals(now);if(first&&m.equals("CONNECTING"))away=false;now=m;
+  // CarPlay is already there or on its way: open it, no new loading.
+  if(!waiting&&want==1&&x.home.link.engine==Engine.CARPLAY&&(m.equals("CONNECTED")||m.equals("CONNECTING"))){want=0;if(m.equals("CONNECTED")){gone();a.returnToProjection();return;}}
   if(!waiting&&want==1){PairedPhone ipx=null;java.util.List<PairedPhone> ap=x.home.phones;if(ap!=null)for(PairedPhone q:ap)if(q!=null&&q.kind==PhoneKind.IPHONE){ipx=q;break;}if(ipx==null&&x.home.defaultPhone!=null&&x.home.defaultPhone.kind==PhoneKind.IPHONE)ipx=x.home.defaultPhone;want=0;
    if(ipx!=null){final PairedPhone pi=ipx;a.connect(pi);now="CONNECTING";title.setText("Подключаю iPhone");hint.setText("");put(one,null,null);put(two,"Отмена",new Tap(){void go(){a.disconnect();}});gear.setVisibility(VISIBLE);setVisibility(VISIBLE);spin();return;}}
   if(!waiting){PairedPhone ip=null,an=null;java.util.List<PairedPhone> all=x.home.phones;
