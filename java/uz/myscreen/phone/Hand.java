@@ -2,7 +2,7 @@ package uz.myscreen.phone;
 import android.app.*;import android.content.*;import android.os.*;import android.view.*;import android.view.accessibility.AccessibilityEvent;
 /** Three fingers up or down over CarPlay, Android Auto and our pages: volume. "Мой экран" turns it and shows the number. */
 public class Hand implements Window.Callback{
- public static void on(Application a){try{a.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks(){
+ public static void on(Application a){Way.c=a;try{a.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks(){
   public void onActivityResumed(Activity x){try{Window w=x.getWindow();Window.Callback c=w.getCallback();if(c!=null&&!(c instanceof Hand))w.setCallback(new Hand(x,c));}catch(Throwable t){}}
   public void onActivityCreated(Activity x,Bundle b){}public void onActivityStarted(Activity x){}public void onActivityPaused(Activity x){}public void onActivityStopped(Activity x){}public void onActivitySaveInstanceState(Activity x,Bundle b){}public void onActivityDestroyed(Activity x){}});}catch(Throwable t){}}
  final Context c;final Window.Callback o;final float k;boolean on;float x0,y0;int last,axis;boolean swiped;
