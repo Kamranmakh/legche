@@ -92,7 +92,6 @@ shutil.copytree(H+'/smali',D+'/smali_classes3',dirs_exist_ok=True);shutil.rmtree
 f=find('CarLinkApplication.smali');t=rd(f);m=re.search(r'invoke-direct \{v\d+, (v\d+), v\d+\}, Lcom/carlink/core/connection/CarLinkConfig;-><init>\(Ljava/lang/String;',t);t=t[:m.start()]+f'const-string {m[1]}, "Avto"\n\n    '+t[m.start():];wr(f,t)
 # ---- a weak head unit (SC7731E, 2 GB): a picture of 960x540, no second program kept ready, straight output for Android Auto
 one(find('DeviceSignals.smali'),'const-wide/16 v0, 0x601\n','const-wide/16 v0, 0xce5\n')
-P=find('PicturePolicy.smali');one(P,'0x15f900\n','0xa0000\n');one(P,'const-wide/32 v28, 0xe1000\n','const-wide/32 v28, 0xa0000\n')
 one(find('StereoQuirks.smali'),'"sc7731e"','"7731e"')
 # ---- the head unit takes the sound "for a moment" when CarPlay leaves the screen and never gives it back: do not go silent then
 def off(f,key):
@@ -111,10 +110,6 @@ f=find('CarLinkApplication$onCreate$1.smali');t=rd(f);i=t.index('ComposeView;->s
 f=D+'/res/layout/activity_headunit.xml';t=rd(f);t=t.replace('"#cc000000"','"#ff000000"').replace('android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">','android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">',1).replace('<LinearLayout android:gravity="center_vertical"','<LinearLayout android:gravity="center"',1).replace('android:layout_width="32.0dip" android:layout_height="32.0dip"','android:layout_width="120.0dip" android:layout_height="120.0dip"').replace('android:indeterminateTint="@android:color/white"','android:indeterminateTint="#ffb8c4f8"').replace('android:textSize="27.0sp"','android:textSize="28.0sp" android:fontFamily="@font/carlink_inter_display_semibold" android:layout_marginTop="24.0dip"').replace(' android:text="@string/android_auto_starting" android:layout_marginStart="16.0dip"',' android:text="@string/android_auto_starting"');wr(f,t)
 f=D+'/res/values/strings.xml';t=rd(f);t=re.sub(r'(<string name="android_auto_starting">)[^<]*',r'\g<1>Открываю Android Auto',t);wr(f,t)
 f=D+'/AndroidManifest.xml';t=rd(f);t=t.replace('</application>','<receiver android:name="uz.myscreen.phone.Wake" android:exported="true" android:permission="android.permission.INSTALL_PACKAGES"/></application>');wr(f,t)
-# ---- sound of videos (YouTube and others): the iPhone may pick a telephone-like rate from the list, so offer full quality stereo only
-f=find('AirPlayInfoPlist.smali');t=rd(f);m=list(re.finditer(r'    invoke-static \{v10, v8, v9, v13\}, [^\n]*audioFormats\$format\(',t));assert len(m)==1
-i=m[0].start();rest=t[i+10:t.index('.end method',i)];n=re.search(r'\bv8\b',rest[rest.index('\n'):]);print('v8 later:',rest[rest.index('\n'):][n.start()-40:n.end()+30] if n else None)
-t=t[:i]+'    const v8, 0x8800\n\n'+t[i:];wr(f,t)
 # ---- three fingers up or down: volume
 f=find('CarLinkApplication.smali');t=rd(f);i=t.index('.method public final onCreate()V');m=re.compile(r'\.locals \d+\n').search(t,i);t=t[:m.end()]+'\n    invoke-static/range {p0 .. p0}, Luz/myscreen/phone/Hand;->on(Landroid/app/Application;)V\n'+t[m.end():];wr(f,t)
 f=D+'/AndroidManifest.xml';t=rd(f);t=t.replace('<application ','<uses-permission android:name="android.permission.INJECT_EVENTS"/>\n    <application ',1);wr(f,t)
@@ -136,7 +131,7 @@ for f in glob.glob(D+'/smali*/com/**/*.smali',recursive=True):
     u=re.sub(r'"com\.carlink\.app("|\.(?:action|extra|permission)\.|\.hudtest|\.update\.INSTALL_STATUS)',lambda m:'"'+NEW+m[1],t)
     if f.endswith('ProjectionVisibility.smali'): pass
     if u!=t: wr(f,u)
-f=D+'/apktool.yml';t=rd(f);t=re.sub(r'versionCode: \d+','versionCode: 1016',t);t=re.sub(r'versionName: .*','versionName: 1.15',t);wr(f,t)
+f=D+'/apktool.yml';t=rd(f);t=re.sub(r'versionCode: \d+','versionCode: 1017',t);t=re.sub(r'versionName: .*','versionName: 1.16',t);wr(f,t)
 # ---- font: the same Inter, whole, with Cyrillic
 for a,b in{'carlink_inter_regular':'Inter-Regular','carlink_inter_medium':'Inter-Medium','carlink_inter_semibold':'Inter-SemiBold','carlink_inter_display_semibold':'InterDisplay-SemiBold','carlink_geist_light':'Inter-Light','carlink_geist_regular':'Inter-Regular','carlink_geist_medium':'Inter-Medium'}.items(): shutil.copy(f'{F}/{b}.ttf',f'{D}/res/font/{a}.ttf')
 for a in glob.glob(H+'/res/**/*.xml',recursive=True): shutil.copy(a,D+'/res/'+os.path.relpath(a,H+'/res'))
