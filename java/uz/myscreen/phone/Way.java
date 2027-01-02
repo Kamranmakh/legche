@@ -13,5 +13,9 @@ public class Way{
  public static void color(android.media.MediaFormat f){try{if(shade()>0)f.setInteger("color-range",1);}catch(Throwable t){}}
  /** The second softer way draws the picture through the graphics chip, where contrast can be lowered. */
  public static boolean direct(boolean d){return d&&shade()!=2;}
+ static final int[] VEIL={0,0x1f000000,0x38000000,0x54000000};
+ /** A thin dark layer over the CarPlay picture; touches go through it. */
+ static void veil(android.app.Activity x){try{if(!x.getClass().getName().endsWith("CarPlayHostActivity"))return;int n=x.getSharedPreferences("myscreen",0).getInt("veil",1);android.view.ViewGroup g=(android.view.ViewGroup)x.getWindow().getDecorView();android.view.View v=g.findViewWithTag("veil");
+  if(n<=0||n>3){if(v!=null)g.removeView(v);return;}if(v==null){v=new android.view.View(x);v.setTag("veil");v.setClickable(false);v.setFocusable(false);v.setImportantForAccessibility(2);g.addView(v,new android.view.ViewGroup.LayoutParams(-1,-1));}v.setBackgroundColor(VEIL[n]);v.bringToFront();}catch(Throwable t){}}
  static void off(){try{com.carlink.app.ui.home.HomeActions a=Load.act;if(a!=null)a.disconnect();}catch(Throwable t){}}
 }
