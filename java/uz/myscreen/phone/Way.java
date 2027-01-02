@@ -17,6 +17,8 @@ public class Way{
  /** A thin dark layer over the CarPlay picture; touches go through it. */
  static void veil(android.app.Activity x){try{if(!x.getClass().getName().endsWith("CarPlayHostActivity"))return;int n=x.getSharedPreferences("myscreen",0).getInt("veil",0);android.view.ViewGroup g=(android.view.ViewGroup)x.getWindow().getDecorView();android.view.View v=g.findViewWithTag("veil");
   if(n<=0||n>3){if(v!=null)g.removeView(v);return;}if(v==null){v=new android.view.View(x);v.setTag("veil");v.setClickable(false);v.setFocusable(false);v.setImportantForAccessibility(2);g.addView(v,new android.view.ViewGroup.LayoutParams(-1,-1));}v.setBackgroundColor(VEIL[n]);v.bringToFront();}catch(Throwable t){}}
+ /** CarPlay's picture is on the screen, or not any more: "Мой экран" gives it contrast meanwhile. */
+ static void front(android.app.Activity x,boolean on){try{if(x.getClass().getName().endsWith("CarPlayHostActivity"))x.sendBroadcast(new Intent().setClassName("uz.myscreen.car","uz.myscreen.car.Link").putExtra("front",on).addFlags(Intent.FLAG_RECEIVER_FOREGROUND));}catch(Throwable t){}}
  /** "Less delay" over Wi-Fi: a shorter cushion than the program itself allows. */
  public static int buffer(int ms){Context x=c;try{if(x!=null&&"LOW".equals(x.getSharedPreferences("carlink_unified",0).getString("audio_delay",null)))return 150;}catch(Throwable t){}return ms;}
  /** The iPhone was told that the sound comes out at once, so the picture of a video ran ahead. Tell it how late music and videos really are. */

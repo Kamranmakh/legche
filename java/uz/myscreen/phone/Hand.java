@@ -3,8 +3,8 @@ import android.app.*;import android.content.*;import android.os.*;import android
 /** Three fingers up or down over CarPlay, Android Auto and our pages: volume. "Мой экран" turns it and shows the number. */
 public class Hand implements Window.Callback{
  public static void on(Application a){Way.c=a;try{a.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks(){
-  public void onActivityResumed(Activity x){Way.veil(x);try{Window w=x.getWindow();Window.Callback c=w.getCallback();if(c!=null&&!(c instanceof Hand))w.setCallback(new Hand(x,c));}catch(Throwable t){}}
-  public void onActivityCreated(Activity x,Bundle b){}public void onActivityStarted(Activity x){}public void onActivityPaused(Activity x){}public void onActivityStopped(Activity x){}public void onActivitySaveInstanceState(Activity x,Bundle b){}public void onActivityDestroyed(Activity x){}});}catch(Throwable t){}}
+  public void onActivityResumed(Activity x){Way.veil(x);Way.front(x,true);try{Window w=x.getWindow();Window.Callback c=w.getCallback();if(c!=null&&!(c instanceof Hand))w.setCallback(new Hand(x,c));}catch(Throwable t){}}
+  public void onActivityCreated(Activity x,Bundle b){}public void onActivityStarted(Activity x){}public void onActivityPaused(Activity x){Way.front(x,false);}public void onActivityStopped(Activity x){}public void onActivitySaveInstanceState(Activity x,Bundle b){}public void onActivityDestroyed(Activity x){}});}catch(Throwable t){}}
  final Context c;final Window.Callback o;final float k;boolean on;float x0,y0;int last,axis;boolean swiped;
  Hand(Context c,Window.Callback o){this.c=c.getApplicationContext();this.o=o;android.util.DisplayMetrics m=c.getResources().getDisplayMetrics();k=Math.max(m.widthPixels,m.heightPixels)/1280f;}
  static float mid(MotionEvent e){float s=0;for(int i=0;i<e.getPointerCount();i++)s+=e.getY(i);return s/e.getPointerCount();}
