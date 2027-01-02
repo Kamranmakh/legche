@@ -1,13 +1,13 @@
 {
- "code": 59,
- "name": "4.35",
+ "code": 60,
+ "name": "4.36",
  "car": {
-  "apk": "Moy-ekran-avto-4.35.apk",
-  "sha": "8dc7367e1f00357844078cbe36444cbb387b62b36bcfcabf9b8524577649bd15"
+  "apk": "Moy-ekran-avto-4.36.apk",
+  "sha": "157debdb1c3f41efa0768ad31c958d417fff30f416c3cbbcf11e16cc8dc6e0bf"
  },
  "phone": {
-  "apk": "Moy-ekran-avto-4.35-telefon.apk",
-  "sha": "255ff8dca2a8c373b3c8c1ac1b5d620a2e4e3a56f32674feaa9f19e27ff395e6"
+  "apk": "Moy-ekran-avto-4.36-telefon.apk",
+  "sha": "fc4d504f0bdba8abe42921a25abba8dc65c29a4addc5669fb9e2f1cee24ddfd0"
  },
  "more": [
   {
