@@ -3,7 +3,8 @@ import android.animation.*;import android.app.Activity;import android.content.*;
 import com.carlink.app.ui.*;import com.carlink.app.ui.home.*;import com.carlink.core.core.*;import com.carlink.core.detect.PairedPhone;
 /** The only thing on the screen while the phone connects: a turning shape with a phone in it, one line of words, one button. */
 public class Load extends FrameLayout{
- static final int AC=0xffb8c4f8,SOFT=0xff26345c,TEXT=0xfff2f2f2,DIM=0xff9a9a9a;
+ static int AC,SOFT,TEXT,DIM,BACK,CARD,ON;
+ static void tones(Context c){boolean l=false;try{l=(c.getResources().getConfiguration().uiMode&48)==16;}catch(Throwable t){}AC=l?0xff4f5f95:0xffb8c4f8;SOFT=l?0xffdde1ff:0xff26345c;TEXT=l?0xff161616:0xfff2f2f2;DIM=l?0xff6b6b6b:0xff9a9a9a;BACK=l?0xfff1f1ef:0xff000000;CARD=l?0xffffffff:0xff1a1a1a;ON=l?0xffffffff:0xff1b2850;}
  static final Handler h=new Handler(Looper.getMainLooper());
  static Load home,car;static HomeUi ui;static HomeActions act;static boolean picked;static int want;
  /** FlowHome is about to draw: remember what it draws from. */
@@ -25,10 +26,10 @@ public class Load extends FrameLayout{
  TextView label(float z,int c,String f){TextView t=new TextView(getContext());t.setTextSize(0,z*s);t.setTextColor(c);t.setTypeface(font(f));t.setGravity(Gravity.CENTER);t.setIncludeFontPadding(false);return t;}
  TextView button(int bg,int fg){TextView t=label(25,fg,"carlink_inter_medium");t.setPadding(d(44),0,d(44),0);t.setMinWidth(d(220));
   android.graphics.drawable.GradientDrawable g=new android.graphics.drawable.GradientDrawable();g.setColor(bg);g.setCornerRadius(d(36));t.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(0x40ffffff),g,null));return t;}
- Load(Context c,boolean w){super(c);waiting=w;android.util.DisplayMetrics q=getResources().getDisplayMetrics();s=Math.min(Math.max(q.widthPixels,q.heightPixels)/1280f,Math.min(q.widthPixels,q.heightPixels)/720f);setBackgroundColor(0xff000000);setClickable(true);
+ Load(Context c,boolean w){super(c);tones(c);waiting=w;android.util.DisplayMetrics q=getResources().getDisplayMetrics();s=Math.min(Math.max(q.widthPixels,q.heightPixels)/1280f,Math.min(q.widthPixels,q.heightPixels)/720f);setBackgroundColor(BACK);setClickable(true);
   LinearLayout k=new LinearLayout(c);k.setOrientation(1);k.setGravity(Gravity.CENTER_HORIZONTAL);FrameLayout b=new FrameLayout(c);ring=new Ring(c);ring.setLayerType(LAYER_TYPE_HARDWARE,null);b.addView(ring,new LayoutParams(d(220),d(220)));pic=new Phone(c);b.addView(pic,new LayoutParams(d(220),d(220)));k.addView(b);
   title=label(42,TEXT,"carlink_inter_display_semibold");k.addView(title,lp(d(38),-2));hint=label(24,DIM,"carlink_inter_regular");k.addView(hint,lp(d(16),-2));
-  LinearLayout r=new LinearLayout(c);r.setGravity(Gravity.CENTER);one=button(AC,0xff1b2850);two=button(0xff1a1a1a,TEXT);r.addView(one,new LinearLayout.LayoutParams(-2,d(72)));LinearLayout.LayoutParams z=new LinearLayout.LayoutParams(-2,d(72));z.leftMargin=d(18);r.addView(two,z);k.addView(r,lp(d(42),-2));
+  LinearLayout r=new LinearLayout(c);r.setGravity(Gravity.CENTER);one=button(AC,ON);two=button(CARD,TEXT);r.addView(one,new LinearLayout.LayoutParams(-2,d(72)));LinearLayout.LayoutParams z=new LinearLayout.LayoutParams(-2,d(72));z.leftMargin=d(18);r.addView(two,z);k.addView(r,lp(d(42),-2));
   addView(k,new LayoutParams(-2,-2,Gravity.CENTER));gear=new Gear(c);LayoutParams g=new LayoutParams(d(84),d(84),Gravity.RIGHT|Gravity.TOP);g.topMargin=d(68);g.rightMargin=d(20);addView(gear,g);
   gear.setOnClickListener(new Tap(){void go(){if(a==null)return;leave();a.navigate(Route.SETTINGS);}});
   title.setText("");hint.setText("");one.setVisibility(GONE);two.setVisibility(INVISIBLE);gear.setVisibility(w?GONE:VISIBLE);if(!w)h.postDelayed(new Runnable(){public void run(){if(now.length()==0)gone();}},2500);}

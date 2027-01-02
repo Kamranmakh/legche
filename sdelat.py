@@ -126,6 +126,11 @@ m=re.search(r'invoke-static \{p1, v1, v2\}, Landroid/media/MediaFormat;->createV
 t=t[:m.end()]+f'\n    invoke-static {{{m[1]}}}, Luz/myscreen/phone/Way;->color(Landroid/media/MediaFormat;)V\n'+t[m.end():];wr(f,t)
 f=find('AirPlayPersistence.smali');t=rd(f);i=t.index('.method public static loadDirectVideoOutput(');m=re.compile(r'move-result p0\n').search(t,i);assert m and m.start()-i<1200
 t=t[:m.end()]+'\n    invoke-static {p0}, Luz/myscreen/phone/Way;->direct(Z)Z\n\n    move-result p0\n'+t[m.end():];wr(f,t)
+# ---- sound in step with the picture of videos
+f=[x for x in glob.glob(D+'/smali*/com/shilapi/xcertplay/airplay/AirPlayInfoPlist.smali')][0];t=rd(f);i=t.index('.method public static final audioLatencies$base(');j=t.index('.end method',i);b=t[i:j];assert b.count('return-object p0')==1
+b=b.replace('return-object p0','invoke-static {p0}, Luz/myscreen/phone/Way;->late(Ljava/util/Map;)V\n\n    return-object p0');wr(f,t[:i]+b+t[j:])
+f=find('AirPlayPersistence.smali');t=rd(f);i=t.index('.method public static loadMediaBufferMillis(');m=re.compile(r'sanitizeWireless\(I\)I\n\s*(?:\.line \d+\s*)*move-result p0\n').search(t,i);assert m and m.start()-i<1500
+t=t[:m.end()]+'\n    invoke-static {p0}, Luz/myscreen/phone/Way;->buffer(I)I\n\n    move-result p0\n'+t[m.end():];wr(f,t)
 # ---- CarPlay runs or not: told to "Мой экран", so the stereo's own Bluetooth does not fight with it
 f=find('FytPhoneLinkCut.smali');t=rd(f);i=t.index('.method public final onState(');j=t.index('.end method',i);b=t[i:j]
 m=re.search(r'sget-object v2, [^\n]*Phase\$Connected;->INSTANCE[^\n]*\n\s*(?:\.line \d+\s*)*invoke-static \{v3, v2\}[^\n]*\n\s*(?:\.line \d+\s*)*move-result v2\n',b);assert m
@@ -143,7 +148,7 @@ for f in glob.glob(D+'/smali*/com/**/*.smali',recursive=True):
     u=re.sub(r'"com\.carlink\.app("|\.(?:action|extra|permission)\.|\.hudtest|\.update\.INSTALL_STATUS)',lambda m:'"'+NEW+m[1],t)
     if f.endswith('ProjectionVisibility.smali'): pass
     if u!=t: wr(f,u)
-f=D+'/apktool.yml';t=rd(f);t=re.sub(r'versionCode: \d+','versionCode: 1023',t);t=re.sub(r'versionName: .*','versionName: 1.22',t);wr(f,t)
+f=D+'/apktool.yml';t=rd(f);t=re.sub(r'versionCode: \d+','versionCode: 1024',t);t=re.sub(r'versionName: .*','versionName: 1.23',t);wr(f,t)
 # ---- font: the same Inter, whole, with Cyrillic
 for a,b in{'carlink_inter_regular':'Inter-Regular','carlink_inter_medium':'Inter-Medium','carlink_inter_semibold':'Inter-SemiBold','carlink_inter_display_semibold':'InterDisplay-SemiBold','carlink_geist_light':'Inter-Light','carlink_geist_regular':'Inter-Regular','carlink_geist_medium':'Inter-Medium'}.items(): shutil.copy(f'{F}/{b}.ttf',f'{D}/res/font/{a}.ttf')
 for a in glob.glob(H+'/res/**/*.xml',recursive=True): shutil.copy(a,D+'/res/'+os.path.relpath(a,H+'/res'))

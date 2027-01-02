@@ -17,5 +17,10 @@ public class Way{
  /** A thin dark layer over the CarPlay picture; touches go through it. */
  static void veil(android.app.Activity x){try{if(!x.getClass().getName().endsWith("CarPlayHostActivity"))return;int n=x.getSharedPreferences("myscreen",0).getInt("veil",0);android.view.ViewGroup g=(android.view.ViewGroup)x.getWindow().getDecorView();android.view.View v=g.findViewWithTag("veil");
   if(n<=0||n>3){if(v!=null)g.removeView(v);return;}if(v==null){v=new android.view.View(x);v.setTag("veil");v.setClickable(false);v.setFocusable(false);v.setImportantForAccessibility(2);g.addView(v,new android.view.ViewGroup.LayoutParams(-1,-1));}v.setBackgroundColor(VEIL[n]);v.bringToFront();}catch(Throwable t){}}
+ /** "Less delay" over Wi-Fi: a shorter cushion than the program itself allows. */
+ public static int buffer(int ms){Context x=c;try{if(x!=null&&"LOW".equals(x.getSharedPreferences("carlink_unified",0).getString("audio_delay",null)))return 150;}catch(Throwable t){}return ms;}
+ /** The iPhone was told that the sound comes out at once, so the picture of a video ran ahead. Tell it how late music and videos really are. */
+ @SuppressWarnings("unchecked") public static void late(java.util.Map m){try{Context x=c;if(x==null)return;int type=((Integer)m.get("type")).intValue();Object k=m.get("audioType");if(type==101||k!=null&&!k.equals("default")&&!k.equals("media"))return;
+  long ms=buffer(x.getSharedPreferences("xcertplay_airplay",0).getInt("media_buffer_ms",300))+80;if(ms>1500)ms=1500;m.put("outputLatencyMicros",Long.valueOf(ms*1000));}catch(Throwable t){}}
  static void off(){try{com.carlink.app.ui.home.HomeActions a=Load.act;if(a!=null)a.disconnect();}catch(Throwable t){}}
 }
